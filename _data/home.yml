@@ -1,0 +1,10 @@
+chips: [RAG, LangGraph, AWS, Django, Machine Learning, GitHub Actions]
+topics:
+  - { name: AI, categories: [AI], subtopics: [Machine Learning, LangChain, LangGraph, RAG] }
+  - { name: Backend, categories: [Backend], subtopics: [Django, Spring Cloud] }
+  - { name: Cloud · DevOps, categories: [Cloud, DevOps], subtopics: [AWS, GitHub Actions] }
+  - { name: Python · Data, categories: [Python, Data], subtopics: [Pandas, NumPy, SQL] }
+series:
+  - { title: LangGraph 워크플로와 에이전트, category: LangGraph }
+  - { title: AWS 서비스 종류와 사용 예시, category: AWS }
+  - { title: RAG · 문서 검색, category: RAG }

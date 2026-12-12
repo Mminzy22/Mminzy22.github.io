@@ -3,6 +3,7 @@
 require "minitest/autorun"
 require "nokogiri"
 require "yaml"
+require "date"
 
 ROOT = File.expand_path("../..", __dir__)
 SITE = File.join(ROOT, "_site")

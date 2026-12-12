@@ -30,7 +30,7 @@ html {
   height: 56px;
   padding: 0 16px;
 
-  @include bp.phablet {
+  @include bp.tablet {
     padding: 0 24px;
   }
 
@@ -208,7 +208,7 @@ html {
   margin: 0 auto;
   padding: 24px 16px 0;
 
-  @include bp.phablet {
+  @include bp.tablet {
     padding-right: 24px;
     padding-left: 24px;
   }
@@ -216,6 +216,10 @@ html {
   @include bp.desktop {
     padding-right: 32px;
     padding-left: 32px;
+  }
+
+  @include bp.wide {
+    max-width: 1240px;
   }
 }
 

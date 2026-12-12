@@ -1,0 +1,33 @@
+{%- comment -%}
+  주제 카드 한 장. 사용: {% include home/topic-card.html topic=topic %}
+  site.categories에 없는 카테고리는 건너뛰고, 하나도 없으면 카드를 그리지 않는다.
+{%- endcomment -%}
+{% assign tc_posts = '' | split: '' %}
+{% assign tc_first = false %}
+
+{% for tc_name in include.topic.categories %}
+  {% if site.categories[tc_name] %}
+    {% unless tc_first %}
+      {% assign tc_first = tc_name %}
+    {% endunless %}
+    {% assign tc_posts = tc_posts | concat: site.categories[tc_name] %}
+  {% endif %}
+{% endfor %}
+
+{% if tc_first %}
+  {% assign tc_posts = tc_posts | where_exp: 'item', 'item.hidden != true' | uniq | sort: 'date' | reverse %}
+  {% assign tc_latest = tc_posts | first %}
+  {% capture tc_url %}/categories/{{ tc_first | slugify | url_encode }}/{% endcapture %}
+
+  <article class="topic-card">
+    <h3 class="topic-card__head">
+      <a href="{{ tc_url | relative_url }}">{{ include.topic.name }}</a>
+      <span class="topic-card__count">{{ tc_posts.size }}편</span>
+    </h3>
+    <p class="topic-card__sub">{{ include.topic.subtopics | join: ' · ' }}</p>
+    <p class="topic-card__latest">
+      <small>최근</small>
+      <a href="{{ tc_latest.url | relative_url }}">{{ tc_latest.title }}</a>
+    </p>
+  </article>
+{% endif %}
