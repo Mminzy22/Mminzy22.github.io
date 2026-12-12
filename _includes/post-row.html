@@ -4,6 +4,8 @@
 {%- endcomment -%}
 {% include lang.html %}
 {% assign row = include.post %}
+{%- comment -%} post-description.html은 전역 post를 읽으므로, 넘겨받은 글로 맞춘다 {%- endcomment -%}
+{% assign post = row %}
 {% assign row_cat = row.categories | last %}
 
 <article class="post-row{% if row.image %} post-row--thumb{% endif %}">
@@ -21,7 +23,7 @@
 
   <div class="post-row__body">
     <h3><a href="{{ row.url | relative_url }}">{{ row.title }}</a></h3>
-    <p class="post-row__desc">{% include post-description.html post=row max_length=120 %}</p>
+    <p class="post-row__desc">{% include post-description.html max_length=120 %}</p>
     <p class="post-row__meta">
       {% include datetime.html date=row.date lang=lang %}
       {% if row_cat %}

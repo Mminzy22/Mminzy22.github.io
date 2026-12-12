@@ -86,8 +86,8 @@ refactor: true
       <h2>최근 글 <a href="{{ '/archives/' | relative_url }}">전체 {{ visible_posts.size }}편</a></h2>
     {% endif %}
 
-    {% for post in posts %}
-      {% include post-row.html post=post %}
+    {% for entry in posts %}
+      {% include post-row.html post=entry %}
     {% endfor %}
 
     {% if paginator.total_pages > 1 %}
