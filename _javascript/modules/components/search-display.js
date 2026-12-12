@@ -1,110 +1,90 @@
 /**
- * This script make #search-result-wrapper switch to unload or shown automatically.
+ * Opens/closes the search bar and switches the page content with the results.
  */
 
-const btnSbTrigger = document.getElementById('sidebar-trigger');
-const btnSearchTrigger = document.getElementById('search-trigger');
-const btnCancel = document.getElementById('search-cancel');
-const content = document.querySelectorAll('#main-wrapper>.container>.row');
-const topbarTitle = document.getElementById('topbar-title');
-const search = document.getElementById('search');
+const searchBar = document.getElementById('search-bar');
+const content = document.getElementById('site-content');
 const resultWrapper = document.getElementById('search-result-wrapper');
 const results = document.getElementById('search-results');
 const input = document.getElementById('search-input');
 const hints = document.getElementById('search-hints');
+const btnCancel = document.getElementById('search-cancel');
+const defaultOpener = document.getElementById('search-trigger');
 
-// CSS class names
-const LOADED = 'd-block';
-const UNLOADED = 'd-none';
-const FOCUS = 'input-focus';
-const FLEX = 'd-flex';
+let opener = null;
 
-/* Actions in mobile screens (Sidebar hidden) */
-class MobileSearchBar {
-  static on() {
-    btnSbTrigger.classList.add(UNLOADED);
-    topbarTitle.classList.add(UNLOADED);
-    btnSearchTrigger.classList.add(UNLOADED);
-    search.classList.add(FLEX);
-    btnCancel.classList.add(LOADED);
-  }
-
-  static off() {
-    btnCancel.classList.remove(LOADED);
-    search.classList.remove(FLEX);
-    btnSbTrigger.classList.remove(UNLOADED);
-    topbarTitle.classList.remove(UNLOADED);
-    btnSearchTrigger.classList.remove(UNLOADED);
-  }
+function isOpen() {
+  return !searchBar.hidden;
 }
 
-class ResultSwitch {
-  static resultVisible = false;
-
-  static on() {
-    if (!this.resultVisible) {
-      resultWrapper.classList.remove(UNLOADED);
-      content.forEach((el) => {
-        el.classList.add(UNLOADED);
-      });
-      this.resultVisible = true;
-    }
+function isEditable(el) {
+  if (!el) {
+    return false;
   }
-
-  static off() {
-    if (this.resultVisible) {
-      results.innerHTML = '';
-
-      if (hints.classList.contains(UNLOADED)) {
-        hints.classList.remove(UNLOADED);
-      }
-
-      resultWrapper.classList.add(UNLOADED);
-      content.forEach((el) => {
-        el.classList.remove(UNLOADED);
-      });
-      input.textContent = '';
-      this.resultVisible = false;
-    }
-  }
+  return (
+    el.isContentEditable ||
+    ['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName)
+  );
 }
 
-function isMobileView() {
-  return btnCancel.classList.contains(LOADED);
+function showResults(visible) {
+  resultWrapper.hidden = !visible;
+  content.hidden = visible;
+}
+
+function open(trigger) {
+  opener = trigger || defaultOpener;
+  searchBar.hidden = false;
+  showResults(true);
+  hints.hidden = input.value !== '';
+  input.focus();
+}
+
+function close() {
+  if (!isOpen()) {
+    return;
+  }
+  results.innerHTML = '';
+  input.value = '';
+  hints.hidden = false;
+  showResults(false);
+  searchBar.hidden = true;
+  if (opener) {
+    opener.focus();
+  }
+  opener = null;
 }
 
 export function displaySearch() {
-  btnSearchTrigger.addEventListener('click', () => {
-    MobileSearchBar.on();
-    ResultSwitch.on();
-    input.focus();
+  if (!searchBar || !input) {
+    return;
+  }
+
+  document.addEventListener('click', (e) => {
+    const trigger = e.target.closest('[data-search-open]');
+    if (trigger) {
+      open(trigger);
+    }
   });
 
-  btnCancel.addEventListener('click', () => {
-    MobileSearchBar.off();
-    ResultSwitch.off();
-  });
+  btnCancel.addEventListener('click', close);
 
-  input.addEventListener('focus', () => {
-    search.classList.add(FOCUS);
-  });
-
-  input.addEventListener('focusout', () => {
-    search.classList.remove(FOCUS);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && isOpen()) {
+      close();
+    } else if (
+      e.key === '/' &&
+      !e.ctrlKey &&
+      !e.metaKey &&
+      !e.altKey &&
+      !isEditable(document.activeElement)
+    ) {
+      e.preventDefault();
+      open(defaultOpener);
+    }
   });
 
   input.addEventListener('input', () => {
-    if (input.value === '') {
-      if (isMobileView()) {
-        hints.classList.remove(UNLOADED);
-      } else {
-        ResultSwitch.off();
-      }
-    } else {
-      ResultSwitch.on();
-      if (isMobileView()) {
-        hints.classList.add(UNLOADED);
-      }
-    }
+    hints.hidden = input.value !== '';
   });
 }

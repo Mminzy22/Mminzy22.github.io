@@ -28,6 +28,11 @@
 }
 
 #panel-wrapper {
+  position: sticky;
+  top: 72px;
+  flex: 0 0 260px;
+  width: 260px;
+
   /* the headings */
   .panel-heading {
     font-family: inherit;
