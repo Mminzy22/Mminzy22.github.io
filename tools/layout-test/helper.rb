@@ -34,3 +34,16 @@ end
 def built_css
   File.read(File.join(SITE, "assets/css/jekyll-theme-chirpy.css")).downcase.gsub(/\s+/, "")
 end
+
+# 제목이 같은 글의 빌드 결과 페이지(_site/posts/**/index.html)
+def post_page(title)
+  @post_pages ||= {}
+  @post_pages[title] ||= begin
+    file = Dir[File.join(SITE, "posts/**/index.html")].find do |f|
+      Nokogiri::HTML(File.read(f)).at("article h1")&.text.to_s.strip == title.to_s.strip
+    end
+    raise "글 페이지를 찾지 못함: #{title}" unless file
+
+    Nokogiri::HTML(File.read(file))
+  end
+end

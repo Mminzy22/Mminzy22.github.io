@@ -394,4 +394,37 @@ mjx-container {
   > :not(script) {
     margin-top: 3rem;
   }
+
+  /* 글 페이지: 본문과 같은 760px 열에 맞춘다 */
+  &.tail-post {
+    min-width: 0;
+    max-width: 760px;
+    margin-right: auto;
+    margin-left: auto;
+
+    @include bp.xl {
+      margin-left: 0;
+    }
+  }
+}
+
+/* 긴 코드 블록과 표는 블록 안에서만 가로로 스크롤한다 */
+main .content {
+  min-width: 0;
+
+  pre,
+  .highlighter-rouge,
+  .highlight {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .table-wrapper {
+    max-width: 100%;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
 }

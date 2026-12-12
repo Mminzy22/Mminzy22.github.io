@@ -7,7 +7,7 @@ export class TocDesktop {
     headingSelector: 'h2, h3, h4',
     orderedList: false,
     scrollSmooth: false,
-    headingsOffset: 16 * 2 // 2rem
+    headingsOffset: 72 // 위쪽 메뉴 56px + 여백
   };
 
   static refresh() {

@@ -43,7 +43,7 @@ layout: compress
           </div>
 
           <!-- tail -->
-          <div id="tail-wrapper">
+          <div id="tail-wrapper"{% if page.layout == 'post' %} class="tail-post"{% endif %}>
             {% for _include in layout.tail_includes %}
               {% assign _include_path = _include | append: '.html' %}
               {% include {{ _include_path }} lang=lang %}
