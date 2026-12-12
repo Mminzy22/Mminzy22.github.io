@@ -393,10 +393,11 @@ function getPropertyValue(page, propertyName, propertyType) {
   if (!prop) return null;
 
   switch (propertyType) {
+    // Notion 은 서식이 바뀔 때마다 글자를 조각으로 나누므로 모든 조각을 잇는다
     case 'title':
-      return prop.title?.[0]?.plain_text || '';
+      return (prop.title || []).map((item) => item.plain_text).join('');
     case 'rich_text':
-      return prop.rich_text?.[0]?.plain_text || '';
+      return (prop.rich_text || []).map((item) => item.plain_text).join('');
     case 'date':
       return prop.date?.start || null;
     case 'created_time':
@@ -491,6 +492,14 @@ function getPostIdentity(page) {
 }
 
 /**
+ * YAML 큰따옴표 문자열로 감싼다.
+ * JSON 문자열은 YAML 큰따옴표 문자열과 문법이 같아서 ", \, 줄바꿈이 들어 있어도 안전하다.
+ */
+function yamlString(value) {
+  return JSON.stringify(String(value));
+}
+
+/**
  * Front matter 생성
  */
 function generateFrontMatter(page, options = {}) {
@@ -523,12 +532,12 @@ function generateFrontMatter(page, options = {}) {
   const date = dateStr ? formatDate(dateStr) : new Date().toISOString();
 
   const frontMatter = {
-    title: `"${title}"`,
+    title: yamlString(title),
     author,
     date,
     categories: categories.length > 0 ? categories : [],
     tags: tags.length > 0 ? tags : [],
-    description: `"${description}"`,
+    description: yamlString(description),
     pin,
     mermaid,
     math
@@ -556,7 +565,7 @@ function generateFrontMatter(page, options = {}) {
     yaml += `image:\n`;
     yaml += `  path: ${imagePath.trim()}\n`;
     if (imageAlt && imageAlt.trim()) {
-      yaml += `  alt: "${imageAlt.trim()}"\n`;
+      yaml += `  alt: ${yamlString(imageAlt.trim())}\n`;
     }
   }
   
@@ -810,7 +819,16 @@ async function main() {
           continue;
         }
 
-        const { markdown: content, downloaded, skipped, features, thumbnail } = converted;
+        const { markdown: content, downloaded, skipped, failed, features, thumbnail } = converted;
+
+        // 받지 못한 미디어가 있으면 1시간 뒤 만료되는 Notion 주소가 본문에 남는다.
+        // 이대로 커밋하면 다음 동기화가 '변경 없음'으로 건너뛰어 복구되지 않으므로
+        // 이번에는 쓰지 않고 다음 동기화에서 다시 시도한다(기존 파일은 그대로 둔다).
+        if (failed > 0) {
+          console.error(`❌ 미디어 ${failed}개를 받지 못해 건너뜀, 다음 동기화에서 재시도: ${filename}`);
+          errorCount++;
+          continue;
+        }
 
         if (downloaded + skipped > 0) {
           console.log(`   📎 미디어 ${downloaded}개 저장 (재사용 ${skipped}개)`);

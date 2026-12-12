@@ -94,13 +94,14 @@ export async function processMedia(markdown, { mediaDir, mediaSubpath }) {
   const matches = [...markdown.matchAll(MEDIA_PATTERN)].filter((m) => isNotionHosted(m[3]));
 
   if (matches.length === 0) {
-    return { markdown, downloaded: 0, skipped: 0 };
+    return { markdown, downloaded: 0, skipped: 0, failed: 0 };
   }
 
   await mkdir(mediaDir, { recursive: true });
 
   let downloaded = 0;
   let skipped = 0;
+  let failed = 0;
   const replacements = new Map();
 
   for (const match of matches) {
@@ -148,6 +149,8 @@ export async function processMedia(markdown, { mediaDir, mediaSubpath }) {
         replacements.set(full, `[${label}](${mediaSubpath}/${filename})`);
       }
     } catch (error) {
+      // 만료되는 주소가 그대로 남으므로 호출부가 이 글을 쓰지 않고 다음 동기화에서 다시 시도한다
+      failed++;
       console.warn(`   ⚠️  미디어 처리 실패(${error.message}): ${url.slice(0, 60)}...`);
     }
   }
@@ -157,7 +160,7 @@ export async function processMedia(markdown, { mediaDir, mediaSubpath }) {
     result = result.split(from).join(to);
   }
 
-  return { markdown: result, downloaded, skipped };
+  return { markdown: result, downloaded, skipped, failed };
 }
 
 /**
@@ -190,10 +193,11 @@ const EMBED_SRC_PATTERN = /(\{%\s*include\s+embed\/(?:audio|video)\.html\s+src='
  */
 export async function processEmbeddedMedia(markdown, { mediaDir }) {
   const matches = [...markdown.matchAll(EMBED_SRC_PATTERN)].filter((m) => isNotionHosted(m[2]));
-  if (matches.length === 0) return { markdown, downloaded: 0, skipped: 0 };
+  if (matches.length === 0) return { markdown, downloaded: 0, skipped: 0, failed: 0 };
 
   let downloaded = 0;
   let skipped = 0;
+  let failed = 0;
   const replacements = new Map();
 
   for (const [full, head, url, tail] of matches) {
@@ -203,6 +207,7 @@ export async function processEmbeddedMedia(markdown, { mediaDir }) {
       saved.downloaded ? downloaded++ : skipped++;
       replacements.set(full, `${head}${saved.filename}${tail}`);
     } catch (error) {
+      failed++;
       console.warn(`   ⚠️  첨부 미디어 처리 실패(${error.message}): ${url.slice(0, 60)}...`);
     }
   }
@@ -210,7 +215,7 @@ export async function processEmbeddedMedia(markdown, { mediaDir }) {
   let result = markdown;
   for (const [from, to] of replacements) result = result.split(from).join(to);
 
-  return { markdown: result, downloaded, skipped };
+  return { markdown: result, downloaded, skipped, failed };
 }
 
 /**
@@ -664,6 +669,7 @@ export async function postProcess(markdown, { mediaDir, mediaSubpath }) {
     markdown: body,
     downloaded: media.downloaded + audio.downloaded,
     skipped: media.skipped + audio.skipped,
+    failed: media.failed + audio.failed,
     features: detectFeatures(body),
     thumbnail
   };
