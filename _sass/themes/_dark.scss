@@ -1,27 +1,37 @@
 @mixin styles {
   color-scheme: dark;
 
+  /* 기본 색 (docs/design-system.md 4.1) */
+  --bg: #141516;
+  --surface: #1c1d1f;
+  --text: #e8e9ea;
+  --text-muted: #9c9fa3;
+  --border: #2e3033;
+  --chip: #26282a;
+  --accent: #7cc2a4;
+  --accent-tint: #293432;
+
   /* Framework color */
-  --main-bg: rgb(27, 27, 30);
+  --main-bg: var(--bg);
   --mask-bg: rgb(68, 69, 70);
-  --main-border-color: rgb(44, 45, 45);
+  --main-border-color: var(--border);
   --notion-box-border: rgb(55, 56, 57); /* 노션 블록(토글·탭·카드) 테두리 */
   --notion-tab-bar-bg: rgb(38, 39, 40); /* 탭 막대 배경 */
   --notion-tab-label-color: #919191; /* 선택 안 된 탭 글자, 탭 막대 위 4.75:1 */
   --content-img-filter: brightness(0.85); /* 흰 배경 이미지가 눈부시지 않게 */
 
   /* Common color */
-  --text-color: rgb(175, 176, 177);
-  --text-muted-color: #868686;
+  --text-color: var(--text);
+  --text-muted-color: var(--text-muted);
   --text-muted-highlight-color: #aeaeae;
-  --heading-color: #cccccc;
+  --heading-color: var(--text);
   --label-color: #a7a7a7;
   --blockquote-border-color: rgb(66, 66, 66);
   --blockquote-text-color: #868686;
-  --link-color: rgb(138, 180, 248);
-  --link-underline-color: rgb(82, 108, 150);
-  --button-bg: #1e1e1e;
-  --btn-border-color: #2e2f31;
+  --link-color: var(--accent);
+  --link-underline-color: var(--accent);
+  --button-bg: var(--surface);
+  --btn-border-color: var(--border);
   --btn-backtotop-color: var(--text-color);
   --btn-backtotop-border-color: #212122;
   --card-header-bg: #292929;
@@ -71,7 +81,8 @@
   --footnote-target-bg: rgb(63, 81, 181);
   --btn-share-color: #6c757d;
   --btn-share-hover-color: #bfc1ca;
-  --card-bg: #1e1e1e;
+  --card-bg: var(--surface);
+  --card-border-color: var(--border);
   --card-hovor-bg: #464d51;
   --card-shadow: rgb(21, 21, 21, 0.72) 0 6px 18px 0,
     rgb(137, 135, 135, 0.24) 0 0 0 1px;

@@ -9,7 +9,12 @@ $-breakpoints: (
   // 3 columns
   xl: 1200px,
   xxl: 1400px,
-  xxxl: 1650px
+  xxxl: 1650px,
+  // 새 폭 구간 (docs/design-system.md 7.8)
+  phablet: 520px,
+  tablet: 640px,
+  desktop: 1024px,
+  wide: 1600px
 );
 
 @function get($breakpoint) {
@@ -62,6 +67,30 @@ $-breakpoints: (
 
 @mixin xxxl {
   @media all and (min-width: get(xxxl)) {
+    @content;
+  }
+}
+
+@mixin phablet {
+  @media all and (min-width: get(phablet)) {
+    @content;
+  }
+}
+
+@mixin tablet {
+  @media all and (min-width: get(tablet)) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @media all and (min-width: get(desktop)) {
+    @content;
+  }
+}
+
+@mixin wide {
+  @media all and (min-width: get(wide)) {
     @content;
   }
 }
