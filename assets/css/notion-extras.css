@@ -60,6 +60,7 @@ details > :last-child {
 /* 탭 (Notion tab) — 라디오 + 라벨로 자바스크립트 없이 전환한다.
    kramdown 이 라디오와 라벨을 <p> 로 감싸므로 형제 선택자 대신 :has() 를 쓴다. */
 .notion-tabs {
+  position: relative; /* 숨긴 라디오가 탭 안에 머물러 포커스 때 화면이 튀지 않게 */
   margin-bottom: 1rem;
   border: 1px solid var(--notion-box-border);
   border-radius: 10px;
@@ -67,8 +68,20 @@ details > :last-child {
   background: var(--main-bg);
 }
 
+/* display: none 으로 숨기면 Tab 키로 갈 수 없고 스크린 리더에도 안 보인다.
+   화면에서만 숨기고 포커스와 방향키 전환은 그대로 살린다. */
 .notion-tabs input[type='radio'] {
-  display: none;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
 }
 
 /* 라디오와 라벨이 모인 첫 문단이 탭 막대가 된다.
@@ -90,7 +103,8 @@ details > :last-child {
   font-weight: 500;
   font-size: 0.9rem;
   line-height: 1.5;
-  color: var(--text-muted-color);
+  /* 일반 회색 글자는 탭 막대 배경 위에서 대비가 4.5:1 에 못 미친다 */
+  color: var(--notion-tab-label-color);
   border-bottom: 2px solid transparent;
   user-select: none;
   white-space: nowrap;
