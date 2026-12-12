@@ -1,0 +1,106 @@
+/* stylelint-disable selector-class-pattern -- BEM 클래스(post-row__*)는 계획에서 정한 이름 */
+@use '../abstracts/breakpoints' as bp;
+
+@mixin -focus-ring {
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+/* 홈·카테고리·태그·검색 결과가 같이 쓰는 글 한 줄과 카테고리 태그 */
+
+a.cat-tag,
+span.cat-tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 6px;
+  background: var(--accent-tint);
+  border-radius: 4px;
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.6;
+
+  @include -focus-ring;
+}
+
+.post-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+
+  &--thumb {
+    grid-template-columns: 88px minmax(0, 1fr);
+    column-gap: 12px;
+    align-items: start;
+
+    @include bp.phablet {
+      grid-template-columns: 112px minmax(0, 1fr);
+    }
+  }
+
+  &__thumb {
+    display: block;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: none;
+    }
+  }
+
+  &__body {
+    display: grid;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  h3 {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.5;
+
+    a {
+      color: var(--text);
+      transition: color 150ms ease;
+
+      &:hover {
+        color: var(--accent);
+      }
+
+      @include -focus-ring;
+    }
+  }
+
+  p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+  }
+
+  &__desc {
+    display: none;
+
+    @include bp.phablet {
+      display: block;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .post-row h3 a {
+    transition: none;
+  }
+}

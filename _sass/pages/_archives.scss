@@ -1,140 +1,77 @@
-@use '../abstracts/breakpoints' as bp;
-@use '../abstracts/placeholders';
+/* stylelint-disable selector-class-pattern -- BEM 클래스(archive-year__*)는 계획에서 정한 이름 */
 
+/* 연도별 목록: 연도 제목 + 글 수, 아래에 날짜·제목 한 줄씩 */
 #archives {
-  letter-spacing: 0.03rem;
-
-  @include bp.lt(bp.get(sm)) {
-    margin-top: -1rem;
-
-    ul {
-      letter-spacing: 0;
-    }
+  .archive-year {
+    margin-bottom: 32px;
   }
 
-  $timeline-width: 4px;
-
-  %timeline {
-    content: '';
-    width: $timeline-width;
-    position: relative;
-    float: left;
-    background-color: var(--timeline-color);
+  h2 {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin: 0;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.4;
   }
 
-  .year {
-    height: 3.5rem;
-    font-size: 1.5rem;
-    position: relative;
-    left: 2px;
-    margin-left: -$timeline-width;
-
-    &::before {
-      @extend %timeline;
-
-      height: 72px;
-      left: 79px;
-      bottom: 16px;
-    }
-
-    &:first-child::before {
-      @extend %timeline;
-
-      height: 32px;
-      top: 24px;
-    }
-
-    /* Year dot */
-    &::after {
-      content: '';
-      display: inline-block;
-      position: relative;
-      border-radius: 50%;
-      width: 12px;
-      height: 12px;
-      left: 21.5px;
-      border: 3px solid;
-      background-color: var(--timeline-year-dot-color);
-      border-color: var(--timeline-node-bg);
-      box-shadow: 0 0 2px 0 #c2c6cc;
-      z-index: 1;
-    }
+  .archive-year__count {
+    color: var(--text-muted);
+    font-size: 0.8125rem;
+    font-weight: 500;
   }
 
   ul {
-    li {
-      font-size: 1.1rem;
-      line-height: 3rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
 
-      @extend %text-ellipsis;
+  li {
+    display: flex;
+    gap: 16px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 1rem;
+    line-height: 1.5;
 
-      &:nth-child(odd) {
-        background-color: var(--main-bg, #ffffff);
-        background-image: linear-gradient(
-          to left,
-          #ffffff,
-          #fbfbfb,
-          #fbfbfb,
-          #fbfbfb,
-          #ffffff
-        );
-      }
-
-      &::before {
-        @extend %timeline;
-
-        top: 0;
-        left: 77px;
-        height: 3.1rem;
-      }
+    &::before {
+      content: none;
     }
+  }
 
-    &:last-child li:last-child::before {
-      height: 1.5rem;
-    }
-  } /* #archives ul */
-
-  .date {
-    white-space: nowrap;
-    display: inline-block;
-    position: relative;
-    right: 0.5rem;
-
-    &.month {
-      width: 1.4rem;
-      text-align: center;
-    }
-
-    &.day {
-      font-size: 85%;
-      font-family: Lato, sans-serif;
-    }
+  time {
+    flex: none;
+    min-width: 3rem;
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
   }
 
   a {
-    /* post title in Archvies */
-    margin-left: 2.5rem;
-    position: relative;
-    top: 0.1rem;
+    min-width: 0;
+    border-bottom: 0;
+    color: var(--text);
+    font-weight: 700;
+    transition: color 150ms ease;
 
     &:hover {
-      border-bottom: none;
+      border-bottom: 0;
+      color: var(--accent);
     }
 
-    &::before {
-      /* the dot before post title */
-      content: '';
-      display: inline-block;
-      position: relative;
-      border-radius: 50%;
-      width: 8px;
-      height: 8px;
-      float: left;
-      top: 1.35rem;
-      left: 71px;
-      background-color: var(--timeline-node-bg);
-      box-shadow: 0 0 3px 0 #c2c6cc;
-      z-index: 1;
+    &:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
     }
   }
-} /* #archives */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #archives a {
+    transition: none;
+  }
+}

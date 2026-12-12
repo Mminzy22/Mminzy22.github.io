@@ -1,23 +1,23 @@
-@use '../abstracts/breakpoints' as bp;
-
-.tag {
-  border-radius: 0.7em;
-  padding: 6px 8px 7px;
-  margin-right: 0.8rem;
-  line-height: 3rem;
-  letter-spacing: 0;
-  border: 1px solid var(--tag-border) !important;
-  box-shadow: 0 0 3px 0 var(--tag-shadow);
-
-  span {
-    margin-left: 0.6em;
-    font-size: 0.7em;
-    font-family: Oswald, sans-serif;
-  }
-}
-
+/* 태그 모음 페이지(/tags/): 알약 모양 */
 #tags {
-  @include bp.lt(bp.get(lg)) {
-    justify-content: center !important;
+  gap: 8px;
+
+  .tag {
+    padding: 6px 12px;
+    background: var(--chip);
+    border: 0;
+    border-radius: 999px;
+    color: var(--text-muted);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+
+    &:hover {
+      color: var(--accent);
+    }
+
+    span {
+      margin-left: 4px;
+      font-size: inherit;
+    }
   }
 }

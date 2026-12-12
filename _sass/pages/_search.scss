@@ -1,86 +1,64 @@
-@use '../abstracts/placeholders';
-
+/* stylelint-disable selector-class-pattern -- post-row__desc는 홈과 같이 쓰는 BEM 클래스 */
 #search-result-wrapper {
-  padding-top: 2rem;
+  padding-top: 24px;
 
   &[hidden] {
     display: none;
   }
 }
 
+/* 결과 한 줄은 .post-row(components/_post-row.scss)를 쓴다 */
 #search-results {
-  display: flex;
-  flex-direction: column;
-  padding-bottom: 3rem;
+  display: block;
+  padding-bottom: 48px;
+  border-top: 1px solid var(--border);
 
   a {
-    font-size: 1.4rem;
-    line-height: 1.5rem;
-
-    &:hover {
-      @extend %link-hover;
-    }
-
-    @extend %link-color;
-    @extend %no-bottom-border;
-    @extend %heading;
+    border-bottom: 0;
   }
 
-  > article {
-    width: 100%;
-
-    &:not(:last-child) {
-      margin-bottom: 1rem;
-    }
-
-    h2 {
-      line-height: 2.5rem;
-    }
-
-    /* icons */
-    i {
-      color: #818182;
-      margin-right: 0.15rem;
-      font-size: 80%;
-    }
-
-    > p {
-      @extend %text-ellipsis;
-
-      white-space: break-spaces;
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-    }
+  .post-row__desc {
+    display: -webkit-box;
+    overflow: hidden;
+    white-space: normal;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
   }
 }
 
-#search-hints {
-  padding: 0 1rem;
+.search-empty {
+  margin: 32px 0 0;
+  color: var(--text-muted);
+}
 
+#search-hints {
   &[hidden] {
     display: none;
   }
 
   h4 {
-    margin-bottom: 1.5rem;
+    margin-bottom: 16px;
+    font-size: 1.125rem;
   }
 
   .post-tag {
     display: inline-block;
-    line-height: 1rem;
-    font-size: 1rem;
-    background: var(--search-tag-bg);
-    border: none;
-    padding: 0.5rem;
-    margin: 0 1.25rem 1rem 0;
+    margin: 0 8px 8px 0;
+    padding: 6px 12px;
+    background: var(--chip);
+    border: 0;
+    border-radius: 999px;
+    color: var(--text-muted);
+    font-size: 0.8125rem;
+    line-height: 1.6;
 
     &::before {
       content: '#';
-      color: var(--text-muted-color);
-      padding-right: 0.2rem;
+      padding-right: 2px;
     }
 
-    @extend %link-color;
+    &:hover {
+      color: var(--accent);
+    }
   }
 }

@@ -1,63 +1,51 @@
 @use '../abstracts/breakpoints' as bp;
-@use '../abstracts/mixins' as mx;
-@use '../abstracts/placeholders';
 
-.dash {
-  margin: 0 0.5rem 0.6rem 0.5rem;
-  border-bottom: 2px dotted var(--dash-color);
+/* 카테고리·태그 한 개 페이지: 글 줄은 components/_post-row.scss를 쓴다 */
+
+.post-list {
+  border-top: 1px solid var(--border);
 }
 
-#page-category,
-#page-tag {
-  ul > li {
-    line-height: 1.5rem;
-    padding: 0.6rem 0;
+/* 모든 페이지 제목 공통(page.html, category.html, tag.html) */
+.page-title {
+  margin: 0 0 16px;
+  color: var(--text);
+  font-size: 1.625rem;
+  font-weight: 700;
+  line-height: 1.4;
 
-    /* dot */
-    &::before {
-      background: #999999;
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      display: block;
-      content: '';
-      position: relative;
-      top: 0.6rem;
-      margin-right: 0.5rem;
+  @include bp.tablet {
+    font-size: 2rem;
+  }
 
-      @include bp.lt(bp.get(sm)) {
-        margin: 0 0.5rem;
-      }
-    }
-
-    /* post's title */
-    > a {
-      @extend %no-bottom-border;
-
-      font-size: 1.1rem;
-
-      @include bp.lt(bp.get(sm)) {
-        @include mx.text-ellipsis;
-      }
-    }
+  &__count {
+    margin-left: 8px;
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    font-weight: 500;
   }
 }
 
-/* tag icon */
-#page-tag h1 > i {
-  font-size: 1.2rem;
+.about-avatar {
+  display: block;
+  width: 120px;
+  height: 120px;
+  margin: 0 0 24px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  object-fit: cover;
 }
 
-#page-category h1 > i {
-  font-size: 1.25rem;
-}
+.not-found {
+  padding: 32px 0;
 
-#page-category,
-#page-tag,
-#access-lastmod {
-  a:hover {
-    @extend %link-hover;
+  p {
+    margin: 0 0 12px;
+    color: var(--text-muted);
+  }
 
-    margin-bottom: -1px; /* Avoid jumping */
+  a {
+    color: var(--accent);
+    font-weight: 500;
   }
 }
