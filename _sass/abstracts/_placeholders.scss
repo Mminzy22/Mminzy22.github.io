@@ -48,7 +48,7 @@
 }
 
 %link-color {
-  color: var(--link-color);
+  color: var(--accent);
 }
 
 %link-underline {
@@ -91,14 +91,6 @@
     padding: 0;
     color: #6d6c6c;
   }
-}
-
-%sidebar-links {
-  color: var(--sidebar-muted-color);
-  -webkit-user-select: none;
-  -moz-user-select: none;
-  -ms-user-select: none;
-  user-select: none;
 }
 
 %text-clip {
@@ -156,5 +148,5 @@
 }
 
 %panel-border {
-  border-left: 1px solid var(--main-border-color);
+  border-left: 1px solid var(--border);
 }

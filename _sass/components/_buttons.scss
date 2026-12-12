@@ -16,7 +16,7 @@
   height: v.$back2top-size;
   border-radius: 50%;
   border: 1px solid var(--btn-backtotop-border-color);
-  transition: opacity 0.5s ease-in-out, transform 0.2s ease-out;
+  transition: opacity 200ms ease, border-color 150ms ease;
 
   @include bp.lg {
     right: 5%;
@@ -24,8 +24,7 @@
   }
 
   &:hover {
-    transform: translate3d(0, -5px, 0);
-    -webkit-transform: translate3d(0, -5px, 0);
+    border-color: var(--accent);
   }
 
   i {

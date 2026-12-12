@@ -97,7 +97,7 @@ blockquote {
 }
 
 kbd {
-  font-family: Lato, sans-serif;
+  font-family: v.$font-family-mono;
   display: inline-block;
   vertical-align: middle;
   line-height: 1.3rem;
@@ -113,14 +113,14 @@ kbd {
 }
 
 hr {
-  border-color: var(--main-border-color);
+  border-color: var(--border);
   opacity: 1;
 }
 
 footer {
-  background-color: var(--main-bg);
+  background-color: var(--bg);
   height: v.$footer-height;
-  border-top: 1px solid var(--main-border-color);
+  border-top: 1px solid var(--border);
 
   @extend %text-xs;
 

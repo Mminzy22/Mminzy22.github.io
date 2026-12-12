@@ -1,51 +1,5 @@
-@use '../abstracts/breakpoints' as bp;
-
 /* 카테고리·태그 한 개 페이지: 글 줄은 components/_post-row.scss를 쓴다 */
 
 .post-list {
   border-top: 1px solid var(--border);
-}
-
-/* 모든 페이지 제목 공통(page.html, category.html, tag.html) */
-.page-title {
-  margin: 0 0 16px;
-  color: var(--text);
-  font-size: 1.625rem;
-  font-weight: 700;
-  line-height: 1.4;
-
-  @include bp.tablet {
-    font-size: 2rem;
-  }
-
-  &__count {
-    margin-left: 8px;
-    color: var(--text-muted);
-    font-size: 0.875rem;
-    font-weight: 500;
-  }
-}
-
-.about-avatar {
-  display: block;
-  width: 120px;
-  height: 120px;
-  margin: 0 0 24px;
-  border: 1px solid var(--border);
-  border-radius: 50%;
-  object-fit: cover;
-}
-
-.not-found {
-  padding: 32px 0;
-
-  p {
-    margin: 0 0 12px;
-    color: var(--text-muted);
-  }
-
-  a {
-    color: var(--accent);
-    font-weight: 500;
-  }
 }

@@ -80,7 +80,7 @@ refactor: true
   </section>
 {% endif %}
 
-<div class="{% if paginator.page == 1 %}home-split{% endif %}">
+<div{% if paginator.page == 1 %} class="home-split"{% endif %}>
   <section class="recent">
     {% if paginator.page == 1 %}
       <h2>최근 글 <a href="{{ '/archives/' | relative_url }}">전체 {{ visible_posts.size }}편</a></h2>

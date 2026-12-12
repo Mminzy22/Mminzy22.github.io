@@ -117,14 +117,6 @@ article.post > .post-meta {
     filter: var(--content-img-filter);
   }
 
-  /* 본문 그림 확대 링크가 감싸도 잘리지 않게 */
-  .preview-img {
-    display: block;
-    aspect-ratio: auto;
-    height: auto;
-    background: none;
-  }
-
   figcaption {
     margin-top: 8px;
     font-size: 0.875rem;
@@ -219,9 +211,9 @@ article.post > .post-meta {
   --wc-stm-font-family: #{v.$font-family-base};
   --wc-stm-dialog-background-color: var(--card-bg);
   --wc-stm-form-button-border: 1px solid var(--btn-border-color);
-  --wc-stm-form-submit-background-color: var(--sidebar-btn-bg);
-  --wc-stm-form-cancel-background-color: var(--sidebar-btn-bg);
-  --wc-stm-form-button-background-color-hover: #007bff;
+  --wc-stm-form-submit-background-color: var(--surface);
+  --wc-stm-form-cancel-background-color: var(--surface);
+  --wc-stm-form-button-background-color-hover: var(--accent);
   --wc-stm-form-button-color-hover: white;
 
   font-size: 1rem;
@@ -244,7 +236,7 @@ article.post > .post-meta {
     @extend %-btn-post-nav;
 
     &:not(:hover) {
-      color: var(--link-color);
+      color: var(--accent);
     }
 
     &:hover {
@@ -262,12 +254,8 @@ article.post > .post-meta {
       color: gray;
     }
 
-    &.btn-outline-primary.disabled:focus {
-      box-shadow: none;
-    }
-
     &::before {
-      color: var(--text-muted-color);
+      color: var(--text-muted);
       font-size: 0.65rem;
       text-transform: uppercase;
       content: attr(aria-label);
@@ -360,12 +348,12 @@ article.post > .post-meta {
 #toc-bar {
   position: -webkit-sticky;
   position: sticky;
-  top: 56px; /* 위쪽 메뉴 아래에 붙인다 */
+  top: v.$nav-height; /* 위쪽 메뉴 아래에 붙인다 */
   z-index: 1;
   margin: 0 -1rem;
-  height: v.$topbar-height;
-  background: var(--main-bg);
-  border-bottom: 1px solid var(--main-border-color);
+  height: v.$toc-bar-height;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
   transition: none;
 
   @extend %btn-color;
@@ -388,7 +376,7 @@ article.post > .post-meta {
 }
 
 #toc-solo-trigger {
-  color: var(--text-muted-color);
+  color: var(--text-muted);
   border-color: var(--btn-border-color);
   border-radius: v.$radius-lg;
 
@@ -410,7 +398,7 @@ article.post > .post-meta {
 @mixin slide-in {
   from {
     opacity: 0.7;
-    transform: translateY(-#{v.$topbar-height});
+    transform: translateY(-#{v.$toc-bar-height});
   }
 
   to {
@@ -426,7 +414,7 @@ article.post > .post-meta {
   }
 
   100% {
-    transform: translateY(-#{v.$topbar-height});
+    transform: translateY(-#{v.$toc-bar-height});
     opacity: 0;
   }
 }
@@ -458,7 +446,7 @@ article.post > .post-meta {
     @extend %normal-font-style;
     @extend %text-xs;
 
-    color: var(--text-muted-color);
+    color: var(--text-muted);
   }
 
   p {
@@ -498,12 +486,6 @@ article.post > .post-meta {
 
   &::after {
     content: ':';
-  }
-}
-
-.content > p > img {
-  @include bp.lte(bp.get(md)) {
-    max-width: calc(100% + 1rem);
   }
 }
 

@@ -16,7 +16,7 @@ script_includes:
 
 <article class="post px-1" data-toc="{{ enable_toc }}">
   {% assign post_cats = page.categories %}
-  <nav class="post-breadcrumb" aria-label="경로">
+  <nav class="post-breadcrumb" aria-label="{{ site.data.locales[lang].post.breadcrumb | default: site.data.locales.en.post.breadcrumb }}">
     <a href="{{ '/' | relative_url }}">{{ site.data.locales[lang].tabs.home }}</a>
     {% for category in post_cats %}
       <span class="post-breadcrumb__sep" aria-hidden="true">/</span>
@@ -33,7 +33,7 @@ script_includes:
     {% include datetime.html date=page.date lang=lang %}
 
     {% if page.last_modified_at and page.last_modified_at != page.date %}
-      <span class="post-meta__item">
+      <span>
         {{ site.data.locales[lang].post.updated }}
         {% include datetime.html date=page.last_modified_at lang=lang %}
       </span>
@@ -42,7 +42,7 @@ script_includes:
     {% include read-time.html content=content prompt=true lang=lang %}
 
     {% if site.pageviews.provider and site.analytics[site.pageviews.provider].id %}
-      <span class="post-meta__item">
+      <span>
         <em id="pageviews"><i class="fas fa-spinner fa-spin small" aria-hidden="true"></i></em>
         {{ site.data.locales[lang].post.pageview_measure }}
       </span>
@@ -56,10 +56,12 @@ script_includes:
 
   {% if page.image %}
     {% assign cover_src = page.image.path | default: page.image %}
-    {% include media-url.html src=cover_src subpath=page.media_subpath %}
+    {%- capture cover_url -%}
+      {% include media-url.html src=cover_src subpath=page.media_subpath %}
+    {%- endcapture -%}
     <figure class="post-cover">
       <img
-        src="{{ url }}"
+        src="{{ cover_url }}"
         alt="{{ page.image.alt | default: '' | xml_escape }}"
         width="1200"
         height="630"

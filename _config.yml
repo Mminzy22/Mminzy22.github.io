@@ -8,8 +8,7 @@ theme: jekyll-theme-chirpy
 # otherwise, the layout language will use the default value of 'en'.
 lang: ko-KR
 
-# 화면 문구는 영어(lang)로 두고, <html lang>과 og:locale은 한국어로 내보낸다.
-alt_lang: ko-KR
+# 화면 문구와 <html lang>은 lang(ko-KR)을 따르고, og:locale은 아래 값으로 내보낸다.
 locale: ko_KR
 
 # Change to your timezone › https://kevinnovak.github.io/Time-Zone-Picker
@@ -213,7 +212,7 @@ exclude:
   - tools
   - README.md
   - LICENSE
-  - purgecss.js
+  - purgecss.cjs
   - rollup.config.js
   - "package*.json"
 

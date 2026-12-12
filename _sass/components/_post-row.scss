@@ -23,6 +23,11 @@ span.cat-tag {
   line-height: 1.6;
 
   @include -focus-ring;
+
+  /* 줄의 맨 앞에 올 때(검색 결과)는 왼쪽 여백을 두지 않는다 */
+  &:first-child {
+    margin-left: 0;
+  }
 }
 
 .post-row {

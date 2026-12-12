@@ -7,6 +7,11 @@ class ContrastTest < Minitest::Test
   PAIRS = [%w[text bg], %w[text surface], %w[text-muted bg], %w[text-muted surface],
            %w[text-muted chip], %w[accent bg], %w[accent surface], %w[accent accent-tint]].freeze
 
+  # 알림 상자(prompt-tip/info/warning/danger): 본문 글자, 아이콘, 본문 링크가 각 배경 위에서 4.5:1 이상
+  PROMPT_PAIRS = %w[tip info warning danger].flat_map do |k|
+    [["text", "prompt-#{k}-bg"], ["prompt-#{k}-icon-color", "prompt-#{k}-bg"], ["accent", "prompt-#{k}-bg"]]
+  end.freeze
+
   def token(mode, name)
     src = File.read(File.join(ROOT, "_sass/themes/_#{mode}.scss"))
     m = src.match(/^\s*--#{Regexp.escape(name)}:\s*(#[0-9a-fA-F]{6})\s*;/)
@@ -26,7 +31,7 @@ class ContrastTest < Minitest::Test
   end
 
   def assert_pairs(mode)
-    PAIRS.each do |fg, bg|
+    (PAIRS + PROMPT_PAIRS).each do |fg, bg|
       f = token(mode, fg)
       b = token(mode, bg)
       assert f && b, "#{mode}: --#{fg} or --#{bg} missing"

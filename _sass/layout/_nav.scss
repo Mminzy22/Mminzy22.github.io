@@ -1,8 +1,9 @@
 /* stylelint-disable selector-class-pattern -- BEM 클래스(site-nav__*)는 계획에서 정한 이름 */
 @use '../abstracts/breakpoints' as bp;
+@use '../abstracts/variables' as v;
 
 html {
-  scroll-padding-top: 72px;
+  scroll-padding-top: v.$nav-height + 16px;
 }
 
 @mixin -focus-ring {
@@ -27,7 +28,7 @@ html {
   display: flex;
   align-items: center;
   gap: 0.25rem;
-  height: 56px;
+  height: v.$nav-height;
   padding: 0 16px;
 
   @include bp.tablet {
