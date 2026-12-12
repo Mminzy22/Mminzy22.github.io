@@ -15,7 +15,11 @@ class FoundationTest < Minitest::Test
     refute_match(/Lato|Source\+Sans/, page("/").to_html)
   end
 
+  # 본문(body) 규칙 자체가 한글 줄바꿈 설정을 갖고 있어야 한다.
+  # (topbar 등 다른 곳의 keep-all로는 통과하지 못하게 body{...} 블록만 본다.)
   def test_keep_all_in_css
-    assert_includes built_css, "word-break:keep-all"
+    blocks = built_css.scan(/(?:\A|[}\s,])body\{([^{}]*)\}/).flatten
+    assert blocks.any? { |b| b.include?("word-break:keep-all") && b.include?("overflow-wrap:anywhere") },
+           "body rule must contain word-break:keep-all and overflow-wrap:anywhere"
   end
 end
