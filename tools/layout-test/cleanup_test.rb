@@ -26,7 +26,7 @@ class CleanupTest < Minitest::Test
 
   # 컴포넌트 scss에는 속성 값에 hex를 직접 쓰지 않는다(id 선택자는 제외)
   def test_no_hex_in_components
-    Dir[File.join(ROOT, "_sass/{layout,pages,components}/*.scss")].each do |f|
+    Dir[File.join(ROOT, "_sass/{layout,pages,components,base,abstracts}/*.scss")].each do |f|
       code = File.read(f).gsub(%r{/\*.*?\*/}m, "")
       refute_match(/^\s*[a-z-]+:[^;{}]*#[0-9a-fA-F]{3,8}\b/, code, f)
     end
