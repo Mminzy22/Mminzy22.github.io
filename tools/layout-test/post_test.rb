@@ -64,4 +64,32 @@ class PostTest < Minitest::Test
     assert_includes css, "scroll-padding-top"
     assert_includes css, "max-width:760px"
   end
+
+  def test_giscus_mounts_in_tail_wrapper
+    src = File.read(File.join(ROOT, "_includes/comments/giscus.html"))
+    assert_includes src, "getElementById('tail-wrapper')"
+    refute_includes src, "querySelector('footer')"
+    # 빌드된 글에는 댓글 스크립트가 있고, tail-wrapper는 footer 앞(본문 열 안)에 있다
+    d = post_page(without_image["title"])
+    assert d.at("#tail-wrapper.tail-post")
+    assert_includes d.to_s, "tail-wrapper"
+    assert_nil d.at("footer").ancestors("#tail-wrapper").first
+  end
+
+  def test_post_nav_buttons_use_palette_not_bootstrap_blue
+    css = built_css
+    %w[--bs-btn-hover-bg --bs-btn-active-bg --bs-btn-hover-border-color --bs-btn-active-border-color].each do |v|
+      assert_match(/\.post-navigation\.btn\{[^}]*#{Regexp.escape(v)}:/, css, v)
+    end
+    refute_match(/\.post-navigation[^{]*\{[^}]*(whitesmoke|:gray)/, css)
+    %w[--toc-highlight --btn-share-hover-color].each do |v|
+      assert_match(/#{Regexp.escape(v)}:var\(--accent\)/, css, v)
+    end
+  end
+
+  def test_scroll_padding_accounts_for_toc_bar_below_xl
+    css = built_css
+    # nav 56px + toc-bar 3rem + 16px
+    assert_match(/html:has\(#toc-bar\)\{scroll-padding-top:calc\(56px\+3rem\+16px\)/, css)
+  end
 end

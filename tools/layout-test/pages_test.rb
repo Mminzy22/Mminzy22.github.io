@@ -12,6 +12,13 @@ class PagesTest < Minitest::Test
     assert_nil d.at(".card") # 카드 대신 구분선 목록
   end
 
+  def test_category_groups_have_slug_ids
+    groups = page("/categories/").css(".category-group")
+    groups.each { |g| refute_empty g["id"].to_s }
+    assert_includes groups.map { _1["id"] }, "ai"
+    assert_equal groups.size, groups.map { _1["id"] }.uniq.size
+  end
+
   def test_category_page_uses_post_rows
     assert page("/categories/langgraph/").css(".post-row").size > 0
   end

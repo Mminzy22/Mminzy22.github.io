@@ -117,31 +117,6 @@ hr {
   opacity: 1;
 }
 
-footer {
-  background-color: var(--bg);
-  height: v.$footer-height;
-  border-top: 1px solid var(--border);
-
-  @extend %text-xs;
-
-  a {
-    @extend %text-highlight;
-
-    &:hover {
-      @extend %link-hover;
-    }
-  }
-
-  em {
-    @extend %text-highlight;
-  }
-
-  p {
-    text-align: center;
-    margin-bottom: 0;
-  }
-}
-
 /* fontawesome icons */
 i {
   &.far,

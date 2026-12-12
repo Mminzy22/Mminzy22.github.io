@@ -17,7 +17,7 @@
     {% assign alt = row.image.alt | xml_escape | default: '' %}
 
     <a class="post-row__thumb" href="{{ row.url | relative_url }}" tabindex="-1" aria-hidden="true">
-      <img src="{{ src }}" alt="{{ alt }}" width="112" height="63" loading="lazy" />
+      <img class="no-refactor" src="{{ src }}" alt="{{ alt }}" width="112" height="63" loading="lazy" />
     </a>
   {% endif %}
 

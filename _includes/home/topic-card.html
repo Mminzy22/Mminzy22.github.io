@@ -17,7 +17,12 @@
 {% if tc_first %}
   {% assign tc_posts = tc_posts | where_exp: 'item', 'item.hidden != true' | uniq | sort: 'date' | reverse %}
   {% assign tc_latest = tc_posts | first %}
-  {% capture tc_url %}/categories/{{ tc_first | slugify | url_encode }}/{% endcapture %}
+  {%- comment -%} 카테고리가 둘 이상 묶인 카드는 /categories/ 의 첫 카테고리 위치로 보낸다 {%- endcomment -%}
+  {% if include.topic.categories.size > 1 %}
+    {% capture tc_url %}/categories/#{{ tc_first | slugify }}{% endcapture %}
+  {% else %}
+    {% capture tc_url %}/categories/{{ tc_first | slugify | url_encode }}/{% endcapture %}
+  {% endif %}
 
   <article class="topic-card">
     <h3 class="topic-card__head">

@@ -36,20 +36,52 @@ class HomeTest < Minitest::Test
     assert_equal "전체 #{posts.size}편", page("/").at(".recent h2 a").text.strip
   end
 
+  # 썸네일이 있는 글이 실제로 나오는 카테고리 페이지로 검사한다(홈 첫 쪽에는 없을 수 있다)
+  THUMB_PAGE = "/categories/kickytime/"
+
   def test_thumbnail_only_for_posts_with_image
-    page("/").css(".post-row").each do |r|
+    rows = page(THUMB_PAGE).css(".post-row")
+    assert rows.size > 0
+    rows.each do |r|
       title = r.at("h3").text.strip
       has = posts.find { _1["title"] == title }&.dig("image")
       assert_equal !!has, !!r.at(".post-row__thumb img"), title
     end
+    assert rows.any? { _1.at(".post-row__thumb img") }, "썸네일이 있는 행이 하나는 있어야 함"
   end
 
   def test_thumbnail_src_resolves
-    page("/").css(".post-row__thumb img").each do |img|
+    imgs = page(THUMB_PAGE).css(".post-row__thumb img")
+    assert imgs.size > 0
+    imgs.each do |img|
       src = img["src"]
       next if src.start_with?("http")
 
-      assert File.exist?(File.join("_site", src)), src
+      assert File.exist?(File.join(SITE, src)), src
+    end
+  end
+
+  def test_thumbnails_not_wrapped_by_refactor
+    [THUMB_PAGE, "/"].each do |path|
+      d = page(path)
+      assert_nil d.at(".post-row .preview-img"), path
+      d.css(".post-row__thumb img").each do |img|
+        assert_equal 1, img.to_s.scan("loading=").size, "loading 속성 중복: #{path}"
+      end
+    end
+  end
+
+  def test_merged_topic_cards_link_to_categories_anchor
+    page("/").css(".topic-card").each do |c|
+      names = c.at(".topic-card__head a").text.strip
+      href = c.at(".topic-card__head a")["href"]
+      if names.include?("·")
+        assert_match(%r{\A/categories/#[^/]+\z}, href, names)
+        id = href.split("#").last
+        assert page("/categories/").at(".category-group##{id}") || page("/categories/").at("[id=\"#{id}\"]"), "#{id} 대상 없음"
+      else
+        assert_match(%r{\A/categories/[^/#]+/\z}, href, names)
+      end
     end
   end
 

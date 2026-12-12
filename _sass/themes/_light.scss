@@ -46,10 +46,10 @@
   --btn-paginator-hover-color: var(--chip);
 
   /* Posts */
-  --toc-highlight: #0550ae;
+  --toc-highlight: var(--accent);
   --toc-popup-border-color: lightgray;
   --btn-share-color: gray;
-  --btn-share-hover-color: #0d6efd;
+  --btn-share-hover-color: var(--accent);
   --card-bg: var(--surface);
   --footnote-target-bg: lightcyan;
   --tb-odd-bg: #fbfcfd;

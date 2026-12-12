@@ -1,3 +1,5 @@
+import { closeNav } from '../layouts/nav';
+
 /**
  * Opens/closes the search bar and switches the page content with the results.
  */
@@ -34,7 +36,9 @@ function showResults(visible) {
 
 function open(trigger) {
   opener = trigger || defaultOpener;
+  closeNav();
   searchBar.hidden = false;
+  defaultOpener.setAttribute('aria-expanded', 'true');
   showResults(true);
   hints.hidden = input.value !== '';
   input.focus();
@@ -49,6 +53,7 @@ function close() {
   hints.hidden = false;
   showResults(false);
   searchBar.hidden = true;
+  defaultOpener.setAttribute('aria-expanded', 'false');
   if (opener) {
     opener.focus();
   }

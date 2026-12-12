@@ -26,7 +26,7 @@ layout: page
       {% assign sub_categories = sub_categories | sort %}
       {% capture _category_url %}/categories/{{ category_name | slugify | url_encode }}/{% endcapture %}
 
-      <section class="category-group">
+      <section class="category-group" id="{{ category_name | slugify }}">
         <h2>
           <a href="{{ _category_url | relative_url }}">{{ category_name }}</a>
           <span class="category-group__count">{{ posts_of_category | size }}편</span>

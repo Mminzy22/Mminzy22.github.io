@@ -1,6 +1,15 @@
 const ATTR_OPEN = 'data-nav-open';
 const DESKTOP = window.matchMedia('(min-width: 640px)');
 
+export function closeNav() {
+  const toggle = document.getElementById('nav-toggle');
+
+  if (toggle) {
+    toggle.setAttribute('aria-expanded', 'false');
+  }
+  document.body.removeAttribute(ATTR_OPEN);
+}
+
 export function initNav() {
   const toggle = document.getElementById('nav-toggle');
   const menu = document.getElementById('nav-menu');

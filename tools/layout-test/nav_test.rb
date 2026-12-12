@@ -42,6 +42,33 @@ class NavTest < Minitest::Test
     assert_equal "메뉴", b["aria-label"]
   end
 
+  def test_nav_inner_rows_follow_content_width
+    css = built_css
+    assert_match(/\.site-nav__bar\{[^}]*max-width:1120px/, css)
+    assert_match(/\.search-bar__row\{[^}]*max-width:1120px/, css)
+    assert_match(/\.site-nav__bar\{[^}]*max-width:1240px/, css)
+    assert page("/").at("#search-bar > .search-bar__row #search-input")
+  end
+
+  def test_search_trigger_aria
+    b = page("/").at("#search-trigger")
+    assert_equal "search-bar", b["aria-controls"]
+    assert_equal "false", b["aria-expanded"]
+  end
+
+  def test_search_open_closes_mobile_nav
+    src = File.read(File.join(ROOT, "_javascript/modules/components/search-display.js"))
+    assert_match(/closeNav\(\)/, src)
+    assert_match(/export function closeNav/, File.read(File.join(ROOT, "_javascript/modules/layouts/nav.js")))
+  end
+
+  def test_search_hints_heading_styled_and_footer_leftover_gone
+    css = built_css
+    assert_match(/#search-hints\.panel-heading\{/, css)
+    refute_match(/#search-hints h4/, css)
+    refute_match(/footer\{[^}]*height:5rem/, css)
+  end
+
   def test_search_controls
     doc = page("/")
     assert doc.at("#search-trigger[data-search-open]")
