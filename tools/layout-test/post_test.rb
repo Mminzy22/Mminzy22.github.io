@@ -76,6 +76,15 @@ class PostTest < Minitest::Test
     assert_nil d.at("footer").ancestors("#tail-wrapper").first
   end
 
+  # 글 끝에는 라이선스 문구와 SNS 공유 없이 링크 복사 버튼만 둔다
+  def test_tail_has_only_copy_link
+    tail = post_page(without_image["title"]).at(".post-tail-bottom")
+    assert_nil tail.at(".license-wrapper")
+    assert tail.at("#copy-link")
+    assert_empty tail.css(".share-icons a")
+    assert_includes built_css, ".post-tail-bottom{justify-content:flex-end"
+  end
+
   def test_post_nav_buttons_use_palette_not_bootstrap_blue
     css = built_css
     %w[--bs-btn-hover-bg --bs-btn-active-bg --bs-btn-hover-border-color --bs-btn-active-border-color].each do |v|

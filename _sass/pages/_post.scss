@@ -157,22 +157,6 @@ article.post > .post-meta {
   padding-bottom: 8px;
   border-bottom: 1px solid var(--border);
 
-  .license-wrapper {
-    line-height: 1.2rem;
-
-    > a {
-      @extend %text-highlight;
-
-      &:hover {
-        @extend %link-hover;
-      }
-    }
-
-    span:last-child {
-      @extend %text-sm;
-    }
-  } /* .license-wrapper */
-
   .post-meta a:not(:hover) {
     @extend %link-underline;
   }
@@ -220,15 +204,9 @@ article.post > .post-meta {
   } /* .share-wrapper */
 }
 
+/* 글 끝: 링크 복사 버튼만 오른쪽에 둔다(라이선스 문구 없음) */
 .post-tail-bottom {
-  @include bp.lte(bp.get(sm)) {
-    flex-wrap: wrap-reverse !important;
-
-    > div:first-child {
-      width: 100%;
-      margin-top: 1rem;
-    }
-  }
+  justify-content: flex-end;
 }
 
 .share-mastodon {
