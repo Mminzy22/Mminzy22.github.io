@@ -15,10 +15,18 @@ class SeriesTest < Minitest::Test
 
   def latest(list) = Time.parse(list.last["date"].to_s)
 
-  def test_home_shows_three_most_recent_series
-    expected = series.sort_by { |name, list| [latest(list), name] }.reverse.first(3).map(&:first)
-    got = page("/").css(".series .series-list li a").map { _1.text.strip }
-    assert_equal expected, got
+  def test_home_shows_most_recent_series_with_all_link
+    expected = series.sort_by { |name, list| [latest(list), name] }.reverse.first(15).map(&:first)
+    d = page("/")
+    assert_equal expected, d.css(".series .series-list li a").map { _1.text.strip }
+    all = d.at(".series h2 a")
+    assert_equal "/series/", all["href"]
+    assert_equal "전체 #{series.size}개", all.text.strip
+  end
+
+  # 좁은 화면에서는 7번째부터 숨긴다
+  def test_home_series_trimmed_below_desktop
+    assert_includes built_css, ".series.series-listli:nth-child(n+7){display:none"
   end
 
   def test_series_item_count_and_year
@@ -34,6 +42,7 @@ class SeriesTest < Minitest::Test
     name = d.at("h1.page-title").children.first.text.strip
     titles = d.css(".series-posts > li h3").map { _1.text.strip }
     assert_equal series[name].map { _1["title"] }, titles
+    assert_includes d.at('meta[name="description"]')["content"], "#{name} 시리즈 #{series[name].size}편"
   end
 
   # 같은 시각에 올린 글은 series_order로 순서를 정한다(RAG 챗봇 Part.1~6)

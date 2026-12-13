@@ -97,8 +97,12 @@ refactor: true
 
   {% if paginator.page == 1 %}
     <section class="series">
-      <h2>시리즈</h2>
-      {% include series-list.html limit=3 %}
+      {%- comment -%}
+        넓은 화면에서는 옆의 최근 글 10개와 높이가 비슷하도록 15개까지 보인다.
+        한 줄로 쌓이는 좁은 화면에서는 6개만 보인다(_home.scss).
+      {%- endcomment -%}
+      <h2>시리즈 <a href="{{ '/series/' | relative_url }}">전체 {{ site.data.series_index.size }}개</a></h2>
+      {% include series-list.html limit=15 %}
     </section>
   {% endif %}
 </div>

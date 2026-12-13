@@ -19,6 +19,8 @@ module BlogSeries
       data["layout"] = "series-detail"
       data["title"] = name
       data["posts"] = posts
+      # 검색 결과에 나올 설명. 없으면 사이트 기본 설명이 들어간다
+      data["description"] = "#{name} 시리즈 #{posts.size}편을 1편부터 차례로 모은 목록입니다."
     end
   end
 

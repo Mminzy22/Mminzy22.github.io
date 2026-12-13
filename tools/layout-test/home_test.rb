@@ -85,10 +85,6 @@ class HomeTest < Minitest::Test
     end
   end
 
-  def test_series_on_home
-    assert_equal 3, page("/").css(".series-list li").size
-  end
-
   # 카드 include가 출력 전에 site.categories에 있는지 확인하는지 소스로 고정
   def test_unknown_category_is_skipped
     %w[_includes/home/topic-card.html].each do |f|

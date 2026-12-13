@@ -259,6 +259,13 @@
   padding-bottom: 32px;
 }
 
+/* 홈 시리즈: 한 줄로 쌓이는 화면에서는 6개까지만 */
+.series .series-list li:nth-child(n + 7) {
+  @include bp.lt(bp.get(desktop)) {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .home-search,
   .home-chips a,
