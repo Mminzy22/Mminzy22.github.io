@@ -4,6 +4,7 @@ author: mminzy22
 date: 2025-02-26 20:00:00 +0900
 categories: [AI, LangChain]
 tags: [Bootcamp, Python, Machine Learning, LangChain, AI, TIL]
+series: "LangChain 심화"
 description: "LangGraph를 활용하여 복잡한 AI 워크플로우를 설계하고 실행하는 방법을 소개합니다."
 pin: false
 math: false

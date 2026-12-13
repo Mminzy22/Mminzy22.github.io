@@ -22,7 +22,7 @@ permalink: /feed.xml
   <icon>{{ '/assets/img/favicons/favicon.ico' | absolute_url }}</icon>
   <logo>{{ '/assets/img/favicons/favicon-96x96.png' | absolute_url }}</logo>
 
-{% for post in site.posts limit: 5 %}
+{% for post in site.posts limit: 20 %}
   {% assign post_absolute_url = post.url | absolute_url %}
   <entry>
     <title>{{ post.title }}</title>

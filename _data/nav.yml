@@ -1,0 +1,5 @@
+- { title: 홈, url: / }
+- { title: 주제, url: /categories/ }
+- { title: 시리즈, url: /series/ }
+- { title: 아카이브, url: /archives/ }
+- { title: 소개, url: /about/ }

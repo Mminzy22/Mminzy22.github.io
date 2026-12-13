@@ -15,57 +15,147 @@
   padding-right: $pr;
 }
 
-header {
-  .post-desc {
-    @extend %heading;
+@mixin -focus-ring {
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
 
-    font-size: 1.125rem;
-    line-height: 1.6;
+/* --- 글 머리 --- */
+
+article.post {
+  min-width: 0;
+  max-width: 760px;
+  margin-right: auto;
+  margin-left: auto;
+
+  /* 오른쪽에 목차가 붙는 폭에서는 왼쪽에 맞춘다 */
+  @include bp.xl {
+    margin-left: 0;
   }
 
-  .post-meta {
-    span + span::before {
-      @include -dot;
-    }
+  > h1 {
+    margin-top: 12px;
+    font-size: 1.625rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--text);
 
-    em,
-    time {
-      @extend %text-highlight;
-    }
-
-    em {
-      a {
-        color: inherit;
-      }
+    @include bp.tablet {
+      font-size: 2rem;
     }
   }
+}
 
-  h1 + .post-meta {
-    margin-top: 1.5rem;
+.post-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 6px;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+
+  a {
+    color: var(--text-muted);
+    transition: color 150ms ease;
+
+    &:hover {
+      color: var(--accent);
+    }
+
+    @include -focus-ring;
+  }
+}
+
+.post-desc {
+  margin: 12px 0 0;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+/* 제목 아래 시리즈 표시: "<시리즈> · N편 중 k번째" */
+.post-series {
+  margin: 8px 0 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+
+  a {
+    color: var(--accent);
+    font-weight: 500;
+    transition: color 150ms ease;
+
+    &:hover {
+      color: var(--text);
+    }
+
+    @include -focus-ring;
+  }
+
+  span::before {
+    content: '·';
+    margin: 0 6px;
+  }
+}
+
+article.post > .post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin-top: 16px;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+
+  em,
+  time {
+    font-style: normal;
+    color: inherit;
+  }
+
+  > :not(:first-child):not(.cat-tag)::before {
+    content: '\00b7';
+    margin-right: 8px;
+  }
+
+  .readtime em {
+    margin-right: 0.25em;
+  }
+
+  a.cat-tag {
+    margin-left: 0;
+  }
+}
+
+.post-cover {
+  margin: 24px 0 0;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    filter: var(--content-img-filter);
+  }
+
+  figcaption {
+    margin-top: 8px;
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    text-align: center;
   }
 }
 
 .post-tail-wrapper {
   @extend %text-sm;
 
-  margin-top: 6rem;
-  border-bottom: 1px double var(--main-border-color);
-
-  .license-wrapper {
-    line-height: 1.2rem;
-
-    > a {
-      @extend %text-highlight;
-
-      &:hover {
-        @extend %link-hover;
-      }
-    }
-
-    span:last-child {
-      @extend %text-sm;
-    }
-  } /* .license-wrapper */
+  margin-top: 3rem;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
 
   .post-meta a:not(:hover) {
     @extend %link-underline;
@@ -114,15 +204,9 @@ header {
   } /* .share-wrapper */
 }
 
+/* 글 끝: 링크 복사 버튼만 오른쪽에 둔다(라이선스 문구 없음) */
 .post-tail-bottom {
-  @include bp.lte(bp.get(sm)) {
-    flex-wrap: wrap-reverse !important;
-
-    > div:first-child {
-      width: 100%;
-      margin-top: 1rem;
-    }
-  }
+  justify-content: flex-end;
 }
 
 .share-mastodon {
@@ -130,9 +214,9 @@ header {
   --wc-stm-font-family: #{v.$font-family-base};
   --wc-stm-dialog-background-color: var(--card-bg);
   --wc-stm-form-button-border: 1px solid var(--btn-border-color);
-  --wc-stm-form-submit-background-color: var(--sidebar-btn-bg);
-  --wc-stm-form-cancel-background-color: var(--sidebar-btn-bg);
-  --wc-stm-form-button-background-color-hover: #007bff;
+  --wc-stm-form-submit-background-color: var(--surface);
+  --wc-stm-form-cancel-background-color: var(--surface);
+  --wc-stm-form-button-background-color-hover: var(--accent);
   --wc-stm-form-button-color-hover: white;
 
   font-size: 1rem;
@@ -151,22 +235,33 @@ header {
 }
 
 .post-navigation {
-  @include bp.lt(bp.get(lg)) {
-    @include mx.pl-pr(0);
-    @include mx.ml-mr(-0.5rem);
-  }
-
   .btn {
     @extend %-btn-post-nav;
 
-    &:not(:hover) {
-      color: var(--link-color);
+    --bs-btn-color: var(--accent);
+    --bs-btn-bg: transparent;
+    --bs-btn-hover-color: var(--accent);
+    --bs-btn-hover-bg: transparent;
+    --bs-btn-hover-border-color: var(--accent);
+    --bs-btn-active-color: var(--accent);
+    --bs-btn-active-bg: transparent;
+    --bs-btn-active-border-color: var(--accent);
+
+    color: var(--accent);
+    background: transparent;
+
+    &:hover:not(.disabled),
+    &:focus-visible:not(.disabled),
+    &:active:not(.disabled) {
+      color: var(--accent);
+      background: transparent;
+      border-color: var(--accent);
     }
 
-    &:hover {
-      &:not(.disabled)::before {
-        color: whitesmoke;
-      }
+    &:focus-visible {
+      box-shadow: none;
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
     }
 
     &.disabled {
@@ -175,15 +270,12 @@ header {
       pointer-events: auto;
       cursor: not-allowed;
       background: none;
-      color: gray;
-    }
-
-    &.btn-outline-primary.disabled:focus {
-      box-shadow: none;
+      color: var(--text-muted);
+      border-color: var(--btn-border-color);
     }
 
     &::before {
-      color: var(--text-muted-color);
+      color: var(--text-muted);
       font-size: 0.65rem;
       text-transform: uppercase;
       content: attr(aria-label);
@@ -212,68 +304,28 @@ header {
   .post-navigation {
     .btn,
     .btn::before {
-      transition: all 0.35s ease-in-out;
+      transition:
+        color 150ms ease,
+        border-color 150ms ease;
     }
   }
 }
 
-@-webkit-keyframes fade-up {
-  from {
-    opacity: 0;
-    margin-top: 4rem;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes fade-up {
-  from {
-    opacity: 0;
-    margin-top: 4rem;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
-
-/* TOC panel */
-
-%top-cover {
-  content: '';
-  display: block;
-  position: -webkit-sticky;
-  position: sticky;
-  top: 0;
-  width: 100%;
-  height: 3rem;
-  background: linear-gradient(var(--main-bg) 50%, transparent);
-}
-
 #toc-wrapper {
-  top: 0;
-  transition: top 0.2s ease-in-out;
+  max-height: calc(100vh - 96px);
   overflow-y: auto;
-  max-height: 100vh;
-  scrollbar-width: none;
-  margin-top: 2rem;
-
-  &:not(.invisible) {
-    -webkit-animation: fade-up 0.8s;
-    animation: fade-up 0.8s;
-  }
+  scrollbar-width: thin;
+  padding-bottom: 16px;
 
   ul {
     list-style: none;
-    font-size: 0.85rem;
-    line-height: 1.25;
+    font-size: 0.875rem;
+    line-height: 1.4;
     padding-left: 0;
 
     li {
       a {
-        padding: 0.4rem 0 0.4rem 1.25rem;
+        padding: 0.4rem 0 0.4rem 1rem;
       }
     }
 
@@ -281,11 +333,13 @@ header {
 
     .toc-link {
       display: block;
+      color: var(--text-muted);
+      transition: color 150ms ease;
 
       @extend %text-ellipsis;
 
       &:hover {
-        color: var(--toc-highlight);
+        color: var(--accent);
         text-decoration: none;
       }
 
@@ -295,40 +349,13 @@ header {
     }
 
     .is-active-link {
-      color: var(--toc-highlight) !important;
-      font-weight: 600;
-
-      &::before {
-        display: inline-block;
-        width: 1px;
-        height: 1.25rem;
-        background-color: var(--toc-highlight) !important;
-      }
+      color: var(--accent) !important;
+      font-weight: 500;
     }
 
     ul {
       padding-left: 0.75rem;
     }
-  }
-
-  @at-root .toc-border-cover {
-    @extend %top-cover;
-
-    margin-bottom: -4rem;
-  }
-
-  &::before {
-    @extend %top-cover;
-  }
-
-  &::after {
-    content: '';
-    position: fixed;
-    bottom: 0;
-    width: 15%;
-    height: 2.25rem;
-    margin-left: -1px;
-    background: linear-gradient(transparent, var(--main-bg) 70%);
   }
 
   > * {
@@ -341,13 +368,13 @@ header {
 #toc-bar {
   position: -webkit-sticky;
   position: sticky;
-  top: 0;
+  top: v.$nav-height; /* 위쪽 메뉴 아래에 붙인다 */
   z-index: 1;
   margin: 0 -1rem;
-  height: v.$topbar-height;
-  background: var(--main-bg);
-  border-bottom: 1px solid var(--main-border-color);
-  transition: all 0.2s ease-in-out;
+  height: v.$toc-bar-height;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  transition: none;
 
   @extend %btn-color;
 
@@ -364,13 +391,12 @@ header {
   }
 
   &.invisible {
-    top: -#{v.$topbar-height};
     transition: none;
   }
 }
 
 #toc-solo-trigger {
-  color: var(--text-muted-color);
+  color: var(--text-muted);
   border-color: var(--btn-border-color);
   border-radius: v.$radius-lg;
 
@@ -392,7 +418,7 @@ header {
 @mixin slide-in {
   from {
     opacity: 0.7;
-    transform: translateY(-#{v.$topbar-height});
+    transform: translateY(-#{v.$toc-bar-height});
   }
 
   to {
@@ -408,7 +434,7 @@ header {
   }
 
   100% {
-    transform: translateY(-#{v.$topbar-height});
+    transform: translateY(-#{v.$toc-bar-height});
     opacity: 0;
   }
 }
@@ -440,7 +466,7 @@ header {
     @extend %normal-font-style;
     @extend %text-xs;
 
-    color: var(--text-muted-color);
+    color: var(--text-muted);
   }
 
   p {
@@ -483,16 +509,105 @@ header {
   }
 }
 
-.content > p > img {
-  @include bp.lte(bp.get(md)) {
-    max-width: calc(100% + 1rem);
+@media (prefers-reduced-motion: reduce) {
+  .post-series a,
+  .post-series-nav a,
+  .post-breadcrumb a,
+  #toc-wrapper ul .toc-link,
+  .post-navigation .btn,
+  .post-navigation .btn::before {
+    transition: none;
   }
 }
 
-h2,
-h3,
-h4 {
-  @include bp.xl {
-    scroll-margin-top: 2rem;
+/* 목차 이동 시 위쪽 메뉴 높이는 html의 scroll-padding-top이 맡는다 */
+.content :is(h2, h3, h4) {
+  scroll-margin-top: 0;
+}
+
+/* --- 글 끝 시리즈 안내 --- */
+.post-series-nav {
+  margin: 40px 0 0;
+  padding: 16px;
+  background: var(--accent-tint);
+  border-radius: 12px;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+
+  a {
+    color: var(--text);
+    transition: color 150ms ease;
+
+    &:hover {
+      color: var(--accent);
+    }
+
+    @include -focus-ring;
+  }
+
+  &__title {
+    margin: 0 0 8px;
+
+    a {
+      font-weight: 700;
+    }
+
+    span {
+      margin-left: 8px;
+      color: var(--text-muted);
+      font-size: 0.8125rem;
+    }
+  }
+
+  &__list {
+    summary {
+      cursor: pointer;
+      color: var(--text-muted);
+      font-size: 0.8125rem;
+
+      @include -focus-ring;
+    }
+
+    ol {
+      margin: 8px 0 0;
+      padding-left: 24px;
+    }
+
+    li {
+      padding: 2px 0;
+    }
+
+    [aria-current] {
+      color: var(--accent);
+      font-weight: 700;
+    }
+  }
+
+  &__pager {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 8px;
+    margin-top: 12px;
+
+    a {
+      display: block;
+      padding: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-weight: 500;
+    }
+
+    span {
+      display: block;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      font-weight: 400;
+    }
+  }
+
+  &__next {
+    grid-column: -2;
+    text-align: right;
   }
 }

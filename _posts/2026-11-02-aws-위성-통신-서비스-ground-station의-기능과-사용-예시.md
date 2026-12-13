@@ -8,6 +8,7 @@ description: "AWS Ground Station의 위성 통신·예약·데이터 전달과 D
 pin: false
 mermaid: true
 math: false
+series: "AWS 서비스 종류와 사용 예시"
 ---
 
 

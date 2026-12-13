@@ -8,6 +8,7 @@ description: "다섯 GraphRAG 관련 구현의 목적과 검색 방식, 데이�
 pin: false
 mermaid: true
 math: false
+series: "문서 검색(RAG)"
 ---
 
 

@@ -4,6 +4,7 @@ author: mminzy22
 date: 2024-12-05 10:18:00 +0900
 categories: [AI, Machine Learning]
 tags: [Bootcamp, Python, Machine Learning, TIL]
+series: "머신러닝 기초 개념"
 description: "기본 신경망 설계, 학습 과정, 그리고 딥러닝 모델 구현의 주요 단계"
 pin: false
 ---

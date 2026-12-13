@@ -8,6 +8,7 @@ description: "LangGraph Agents 패턴 구조와 예제 정리"
 pin: false
 mermaid: false
 math: false
+series: "LangGraph 공식 문서 정리"
 media_subpath: /assets/img/langgraph
 ---
 

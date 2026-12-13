@@ -4,6 +4,7 @@ author: mminzy22
 date: 2024-12-05 10:17:00 +0900
 categories: [AI, Machine Learning]
 tags: [Bootcamp, Python, Machine Learning, TIL]
+series: "머신러닝 기초 개념"
 description: "딥러닝 개발의 대표적인 도구인 TensorFlow와 PyTorch의 주요 특징과 차이"
 pin: false
 ---

@@ -8,6 +8,7 @@ description: "LangGraph의 interrupt()로 그래프 실행을 중단하고 Comma
 pin: false
 mermaid: false
 math: true
+series: "LangGraph 공식 문서 정리"
 media_subpath: /assets/img/langgraph
 ---
 

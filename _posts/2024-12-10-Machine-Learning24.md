@@ -4,6 +4,7 @@ author: mminzy22
 date: 2024-12-10 11:00:00 +0900
 categories: [AI, Machine Learning]
 tags: [Bootcamp, Python, Machine Learning, TIL]
+series: "머신러닝·딥러닝 실습"
 description: "머신러닝 모델 평가 및 실습: 선형 회귀와 다항 회귀를 사용한 농어 데이터 분석"
 pin: false
 math: true

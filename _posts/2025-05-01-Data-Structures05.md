@@ -4,6 +4,7 @@ author: mminzy22
 date: 2025-05-01 21:00:00 +0900
 categories: [CS, 자료구조]
 tags: [TIL, 자료구조, 해시]
+series: "자료구조 기초"
 description: "해시 테이블(Hash Table)의 개념, 동작 방식, 충돌 처리 방법, 시간복잡도 및 활용 예시를 정리한 글입니다."
 pin: false
 mermaid: false

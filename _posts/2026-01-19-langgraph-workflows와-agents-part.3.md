@@ -8,6 +8,7 @@ description: "LangGraph의 Orchestrator-worker 패턴 구조와 Graph API / Func
 pin: false
 mermaid: false
 math: false
+series: "LangGraph 공식 문서 정리"
 media_subpath: /assets/img/langgraph
 ---
 

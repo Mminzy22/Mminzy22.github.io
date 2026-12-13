@@ -57,6 +57,7 @@ post:
   updated: Updated
   words: words
   pageview_measure: views
+  breadcrumb: Breadcrumb
   read_time:
     unit: min
     prompt: read

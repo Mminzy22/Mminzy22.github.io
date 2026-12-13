@@ -2,6 +2,7 @@
 # the default layout is 'page'
 icon: fas fa-info-circle
 order: 4
+show_avatar: true
 ---
 
 안녕하세요! 박민지입니다.  

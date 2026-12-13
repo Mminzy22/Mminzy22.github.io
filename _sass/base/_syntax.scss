@@ -110,7 +110,7 @@ div[class^='language-'] {
   @extend %rounded;
   @extend %code-snippet-bg;
 
-  box-shadow: var(--language-border-color) 0 0 0 1px;
+  border: 1px solid var(--language-border-color);
 
   .content > & {
     @include mx.ml-mr(-1rem);
@@ -238,7 +238,7 @@ div {
       }
     }
 
-    &:focus {
+    &:focus:not(:focus-visible) {
       outline: none;
     }
 

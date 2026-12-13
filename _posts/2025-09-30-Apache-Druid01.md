@@ -4,6 +4,7 @@ author: mminzy22
 date: 2025-09-30 02:00:00 +0900
 categories: [Data, Druid]
 tags: [TIL, Apache Druid, Druid, olap, introduction]
+series: "Apache Druid"
 description: "Apache Druid의 개념, 특징, 아키텍처 개요를 정리한 글"
 pin: false
 mermaid: true

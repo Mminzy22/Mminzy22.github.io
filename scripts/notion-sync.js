@@ -510,6 +510,8 @@ function generateFrontMatter(page, options = {}) {
   const categories = getPropertyValue(page, '카테고리', 'multi_select') || [];
   const tags = getPropertyValue(page, '태그', 'multi_select') || [];
   const pin = getPropertyValue(page, 'pin', 'checkbox') || false;
+  // 시리즈(선택 속성). 값이 있을 때만 front matter에 넣는다
+  const series = (getPropertyValue(page, '시리즈', 'select') || '').trim();
   // mermaid/math 는 본문을 보고 판단한다. 두 라이브러리 모두 1MB 급이라
   // 실제로 쓰지 않는 글에서 켜두면 방문자가 헛되이 내려받게 된다.
   // 본문 분석 결과가 없을 때만 Notion 체크박스를 쓴다.
@@ -554,6 +556,9 @@ function generateFrontMatter(page, options = {}) {
   yaml += `pin: ${frontMatter.pin}\n`;
   yaml += `mermaid: ${frontMatter.mermaid}\n`;
   yaml += `math: ${frontMatter.math}\n`;
+  if (series) {
+    yaml += `series: ${yamlString(series)}\n`;
+  }
   
   // 미디어 경로가 있으면 추가 (null, 빈 문자열, 공백만 있는 경우 제외)
   if (mediaSubpath && mediaSubpath.trim()) {

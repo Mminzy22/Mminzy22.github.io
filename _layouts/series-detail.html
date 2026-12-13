@@ -1,0 +1,17 @@
+---
+layout: page
+# 시리즈 하나의 글 목록. _plugins/series.rb가 만든다. 1편부터 차례로 보여 준다.
+---
+
+<div id="page-series" class="post-list-page">
+  <h1 class="page-title">
+    {{ page.title }}
+    <span class="page-title__count">{{ page.posts | size }}편</span>
+  </h1>
+
+  <ol class="series-posts">
+    {% for entry in page.posts %}
+      <li>{% include post-row.html post=entry %}</li>
+    {% endfor %}
+  </ol>
+</div>

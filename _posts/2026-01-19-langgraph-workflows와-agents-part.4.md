@@ -8,6 +8,7 @@ description: "Evaluator-Optimizer 패턴의 개념, 사용 사례, 반복 개선
 pin: false
 mermaid: false
 math: false
+series: "LangGraph 공식 문서 정리"
 media_subpath: /assets/img/langgraph
 ---
 

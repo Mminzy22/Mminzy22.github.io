@@ -1,12 +1,6 @@
 <!-- The Footer -->
 
-<footer
-  aria-label="Site Info"
-  class="
-    d-flex flex-column justify-content-center text-muted
-    flex-lg-row justify-content-lg-between align-items-lg-center pb-lg-3
-  "
->
+<footer aria-label="Site Info">
   <p>
     {{- '©' }}
     <time>{{ 'now' | date: '%Y' }}</time>
@@ -26,6 +20,36 @@
         {{- site.data.locales[include.lang].copyright.brief -}}
       </span>
     {% endif %}
+  </p>
+
+  <p class="footer-links">
+    {% for entry in site.data.contact %}
+      {% assign url = nil %}
+      {% case entry.type %}
+        {% when 'github' %}
+          {%- capture url -%}https://github.com/{{ site.github.username }}{%- endcapture -%}
+          {% assign label = 'GitHub' %}
+        {% when 'email' %}
+          {%- capture url -%}mailto:{{ site.social.email }}{%- endcapture -%}
+          {% assign label = '메일' %}
+        {% when 'rss' %}
+          {% assign url = '/feed.xml' | relative_url %}
+          {% assign label = 'RSS' %}
+        {% else %}
+          {% assign url = entry.url %}
+          {% assign label = entry.type %}
+      {% endcase %}
+
+      {% if url %}
+        <a
+          href="{{ url }}"
+          {% unless entry.noblank %}target="_blank" rel="noopener noreferrer"{% endunless %}
+        >
+          <i class="{{ entry.icon }}" aria-hidden="true"></i>
+          <span>{{ label }}</span>
+        </a>
+      {% endif %}
+    {% endfor %}
   </p>
 
   <p>

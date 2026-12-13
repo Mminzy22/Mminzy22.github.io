@@ -16,26 +16,15 @@
   height: v.$back2top-size;
   border-radius: 50%;
   border: 1px solid var(--btn-backtotop-border-color);
-  transition: opacity 0.5s ease-in-out, transform 0.2s ease-out;
+  transition: opacity 200ms ease, border-color 150ms ease;
 
   @include bp.lg {
     right: 5%;
     bottom: calc(v.$footer-height - v.$back2top-size / 2);
   }
 
-  @include bp.xxl {
-    right: calc((100vw - v.$sidebar-width - 1140px) / 2 + 3rem);
-  }
-
-  @include bp.xxxl {
-    right: calc(
-      (100vw - v.$sidebar-width-large - v.$main-content-max-width) / 2 + 2rem
-    );
-  }
-
   &:hover {
-    transform: translate3d(0, -5px, 0);
-    -webkit-transform: translate3d(0, -5px, 0);
+    border-color: var(--accent);
   }
 
   i {

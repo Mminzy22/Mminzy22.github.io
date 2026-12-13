@@ -4,6 +4,7 @@ author: mminzy22
 date: 2024-12-05 10:14:00 +0900
 categories: [AI, Machine Learning]
 tags: [Bootcamp, Python, Machine Learning, TIL]
+series: "머신러닝 기초 개념"
 description: "심층 강화 학습의 주요 알고리즘인 DQN, DDQN, DDPG, A3C의 원리"
 pin: false
 ---

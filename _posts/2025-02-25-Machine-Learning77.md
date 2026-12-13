@@ -4,6 +4,7 @@ author: mminzy22
 date: 2025-02-25 20:00:00 +0900
 categories: [AI, LangChain]
 tags: [Bootcamp, Python, Machine Learning, LangChain, VectorDB, AI, TIL]
+series: "LangChain 심화"
 description: "LangChain을 활용하여 관계형 데이터베이스(SQL) 및 벡터 데이터베이스(VectorDB)와 연동하는 방법을 소개합니다."
 pin: false
 math: false

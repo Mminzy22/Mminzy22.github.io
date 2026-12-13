@@ -1,0 +1,35 @@
+{%- comment -%}
+  최근 글 한 줄. 사용: {% include post-row.html post=post %}
+  썸네일은 글에 image가 있을 때만 붙인다(16:9, 112px).
+{%- endcomment -%}
+{% include lang.html %}
+{% assign row = include.post %}
+{%- comment -%} post-description.html은 전역 post를 읽으므로, 넘겨받은 글로 맞춘다 {%- endcomment -%}
+{% assign post = row %}
+{% assign row_cat = row.categories | last %}
+
+<article class="post-row{% if row.image %} post-row--thumb{% endif %}">
+  {% if row.image %}
+    {% assign src = row.image.path | default: row.image %}
+    {% unless src contains '//' %}
+      {% assign src = row.media_subpath | append: '/' | append: src | replace: '//', '/' %}
+    {% endunless %}
+    {% assign alt = row.image.alt | xml_escape | default: '' %}
+
+    <a class="post-row__thumb" href="{{ row.url | relative_url }}" tabindex="-1" aria-hidden="true">
+      <img class="no-refactor" src="{{ src }}" alt="{{ alt }}" width="112" height="63" loading="lazy" />
+    </a>
+  {% endif %}
+
+  <div class="post-row__body">
+    <h3><a href="{{ row.url | relative_url }}">{{ row.title }}</a></h3>
+    <p class="post-row__desc">{% include post-description.html max_length=120 %}</p>
+    <p class="post-row__meta">
+      {% include datetime.html date=row.date lang=lang %}
+      {% if row_cat %}
+        {% capture row_cat_url %}/categories/{{ row_cat | slugify | url_encode }}/{% endcapture %}
+        <a class="cat-tag" href="{{ row_cat_url | relative_url }}">{{ row_cat }}</a>
+      {% endif %}
+    </p>
+  </div>
+</article>

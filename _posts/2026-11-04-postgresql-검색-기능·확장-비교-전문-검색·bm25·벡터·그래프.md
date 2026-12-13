@@ -8,6 +8,7 @@ description: "PostgreSQL의 기본 검색과 pg_search, VectorChord-bm25, pg_tex
 pin: false
 mermaid: true
 math: false
+series: "문서 검색(RAG)"
 ---
 
 

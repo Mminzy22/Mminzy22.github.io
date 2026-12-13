@@ -4,6 +4,7 @@ author: mminzy22
 date: 2024-12-09 10:00:00 +0900
 categories: [AI, Machine Learning]
 tags: [Bootcamp, Python, Machine Learning, TIL]
+series: "머신러닝·딥러닝 실습"
 description: "지도 학습(Supervised Learning)의 대표적인 알고리즘인 K-최근접 이웃(K-Nearest Neighbors, KNN)을 실습하면서 기본 개념과 과정"
 pin: false
 ---

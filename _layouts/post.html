@@ -14,89 +14,70 @@ script_includes:
 
 {% include toc-status.html %}
 
-<article class="px-1" data-toc="{{ enable_toc }}">
-  <header>
-    <h1 data-toc-skip>{{ page.title }}</h1>
-    {% if page.description %}
-      <p class="post-desc fw-light mb-4">{{ page.description }}</p>
+<article class="post px-1" data-toc="{{ enable_toc }}">
+  {% assign post_cats = page.categories %}
+  <nav class="post-breadcrumb" aria-label="{{ site.data.locales[lang].post.breadcrumb | default: site.data.locales.en.post.breadcrumb }}">
+    <a href="{{ '/' | relative_url }}">{{ site.data.locales[lang].tabs.home }}</a>
+    {% for category in post_cats %}
+      <span class="post-breadcrumb__sep" aria-hidden="true">/</span>
+      <a href="{{ site.baseurl }}/categories/{{ category | slugify | url_encode }}/">{{ category }}</a>
+    {% endfor %}
+  </nav>
+
+  <h1 data-toc-skip>{{ page.title }}</h1>
+  {% if page.series_info %}
+    <p class="post-series">
+      <a href="{{ page.series_info.url | relative_url }}">{{ page.series_info.name }}</a>
+      <span>{{ page.series_info.total }}편 중 {{ page.series_info.index }}번째</span>
+    </p>
+  {% endif %}
+  {% if page.description %}
+    <p class="post-desc">{{ page.description }}</p>
+  {% endif %}
+
+  <div class="post-meta">
+    {% include datetime.html date=page.date lang=lang %}
+
+    {% if page.last_modified_at and page.last_modified_at != page.date %}
+      <span>
+        {{ site.data.locales[lang].post.updated }}
+        {% include datetime.html date=page.last_modified_at lang=lang %}
+      </span>
     {% endif %}
 
-    <div class="post-meta text-muted">
-      <!-- published date -->
+    {% include read-time.html content=content prompt=true lang=lang %}
+
+    {% if site.pageviews.provider and site.analytics[site.pageviews.provider].id %}
       <span>
-        {{ site.data.locales[lang].post.posted }}
-        {% include datetime.html date=page.date tooltip=true lang=lang %}
+        <em id="pageviews"><i class="fas fa-spinner fa-spin small" aria-hidden="true"></i></em>
+        {{ site.data.locales[lang].post.pageview_measure }}
       </span>
+    {% endif %}
 
-      <!-- lastmod date -->
-      {% if page.last_modified_at and page.last_modified_at != page.date %}
-        <span>
-          {{ site.data.locales[lang].post.updated }}
-          {% include datetime.html date=page.last_modified_at tooltip=true lang=lang %}
-        </span>
-      {% endif %}
+    {% assign post_cat = post_cats | last %}
+    {% if post_cat %}
+      <a class="cat-tag" href="{{ site.baseurl }}/categories/{{ post_cat | slugify | url_encode }}/">{{ post_cat }}</a>
+    {% endif %}
+  </div>
 
-      {% if page.image %}
-        {% capture src %}src="{{ page.image.path | default: page.image }}"{% endcapture %}
-        {% capture class %}class="preview-img{% if page.image.no_bg %}{{ ' no-bg' }}{% endif %}"{% endcapture %}
-        {% capture alt %}alt="{{ page.image.alt | xml_escape | default: "Preview Image" }}"{% endcapture %}
-
-        {% if page.image.lqip %}
-          {%- capture lqip -%}lqip="{{ page.image.lqip }}"{%- endcapture -%}
-        {% endif %}
-
-        <div class="mt-3 mb-3">
-          <img {{ src }} {{ class }} {{ alt }} w="1200" h="630" {{ lqip }}>
-          {%- if page.image.alt -%}
-            <figcaption class="text-center pt-2 pb-2">{{ page.image.alt }}</figcaption>
-          {%- endif -%}
-        </div>
-      {% endif %}
-
-      <div class="d-flex justify-content-between">
-        <!-- author(s) -->
-        <span>
-          {% if page.author %}
-            {% assign authors = page.author %}
-          {% elsif page.authors %}
-            {% assign authors = page.authors %}
-          {% endif %}
-
-          {{ site.data.locales[lang].post.written_by }}
-
-          <em>
-            {% if authors %}
-              {% for author in authors %}
-                {% if site.data.authors[author].url -%}
-                  <a href="{{ site.data.authors[author].url }}">{{ site.data.authors[author].name }}</a>
-                {%- else -%}
-                  {{ site.data.authors[author].name }}
-                {%- endif %}
-                {% unless forloop.last %}{{ '</em>, <em>' }}{% endunless %}
-              {% endfor %}
-            {% else %}
-              <a href="{{ site.social.links[0] }}">{{ site.social.name }}</a>
-            {% endif %}
-          </em>
-        </span>
-
-        <div>
-          <!-- pageviews -->
-          {% if site.pageviews.provider and site.analytics[site.pageviews.provider].id %}
-            <span>
-              <em id="pageviews">
-                <i class="fas fa-spinner fa-spin small"></i>
-              </em>
-              {{ site.data.locales[lang].post.pageview_measure }}
-            </span>
-          {% endif %}
-
-          <!-- read time -->
-          {% include read-time.html content=content prompt=true lang=lang %}
-        </div>
-      </div>
-    </div>
-  </header>
+  {% if page.image %}
+    {% assign cover_src = page.image.path | default: page.image %}
+    {%- capture cover_url -%}
+      {% include media-url.html src=cover_src subpath=page.media_subpath %}
+    {%- endcapture -%}
+    <figure class="post-cover">
+      <img
+        src="{{ cover_url }}"
+        alt="{{ page.image.alt | default: '' | xml_escape }}"
+        width="1200"
+        height="630"
+        {% if page.image.lqip %}lqip="{{ page.image.lqip }}"{% endif %}
+      >
+      {%- if page.image.alt -%}
+        <figcaption>{{ page.image.alt }}</figcaption>
+      {%- endif -%}
+    </figure>
+  {% endif %}
 
   {% if enable_toc %}
     <div id="toc-bar" class="d-flex align-items-center justify-content-between invisible">
@@ -126,18 +107,11 @@ script_includes:
     {{ content }}
   </div>
 
-  <div class="post-tail-wrapper text-muted">
-    <!-- categories -->
-    {% if page.categories.size > 0 %}
-      <div class="post-meta mb-3">
-        <i class="far fa-folder-open fa-fw me-1"></i>
-        {% for category in page.categories %}
-          <a href="{{ site.baseurl }}/categories/{{ category | slugify | url_encode }}/">{{ category }}</a>
-          {%- unless forloop.last -%},{%- endunless -%}
-        {% endfor %}
-      </div>
-    {% endif %}
+  {% if page.series_info %}
+    {% include post-series-nav.html series=page.series_info %}
+  {% endif %}
 
+  <div class="post-tail-wrapper text-muted">
     <!-- tags -->
     {% if page.tags.size > 0 %}
       <div class="post-tags">
@@ -156,21 +130,10 @@ script_includes:
     <div
       class="
         post-tail-bottom
-        d-flex justify-content-between align-items-center mt-5 pb-2
+        d-flex align-items-center mt-5 pb-2
       "
     >
-      <div class="license-wrapper">
-        {% if site.data.locales[lang].copyright.license.template %}
-          {% capture _replacement %}
-        <a href="{{ site.data.locales[lang].copyright.license.link }}">
-          {{ site.data.locales[lang].copyright.license.name }}
-        </a>
-        {% endcapture %}
-
-          {{ site.data.locales[lang].copyright.license.template | replace: ':LICENSE_NAME', _replacement }}
-        {% endif %}
-      </div>
-
+      {%- comment -%} 라이선스 문구와 SNS 공유는 두지 않는다. 링크 복사만 남긴다(_data/share.yml) {%- endcomment -%}
       {% include post-sharing.html lang=lang %}
     </div>
     <!-- .post-tail-bottom -->
