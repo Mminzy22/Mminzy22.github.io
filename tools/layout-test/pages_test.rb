@@ -67,4 +67,9 @@ class PagesTest < Minitest::Test
   def test_categories_js_has_no_collapse
     refute_includes File.read(File.join(ROOT, "assets/js/dist/categories.min.js")), "category-trigger"
   end
+
+  # RSS로 새 글을 모으는 검색엔진(네이버 등)이 놓치지 않게 최근 20편을 담는다
+  def test_feed_has_twenty_entries
+    assert_equal 20, File.read(File.join(SITE, "feed.xml")).scan("<entry>").size
+  end
 end
