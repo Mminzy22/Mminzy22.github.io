@@ -47,3 +47,8 @@ layout: page
     {% endif %}
   {% endfor %}
 </div>
+
+<p class="category-more">
+  <a href="{{ '/tags/' | relative_url }}">태그 전체 보기</a>
+  <span>{{ site.tags | size }}개</span>
+</p>

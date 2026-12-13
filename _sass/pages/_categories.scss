@@ -101,3 +101,32 @@
     transition: none;
   }
 }
+
+/* 목록 끝: 태그 전체 페이지로 가는 링크(태그는 메뉴에 없다) */
+.category-more {
+  margin: 24px 0 0;
+  font-size: 0.9375rem;
+
+  /* 본문(.content) 링크 규칙과 같은 우선순위로 밑줄을 끈다 */
+  a:not(.img-link) {
+    color: var(--accent);
+    font-weight: 500;
+    border-bottom: 0;
+
+    &:hover {
+      border-bottom: 0;
+      color: var(--text);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+  }
+
+  span {
+    margin-left: 8px;
+    color: var(--text-muted);
+    font-size: 0.8125rem;
+  }
+}

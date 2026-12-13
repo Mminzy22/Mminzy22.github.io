@@ -57,6 +57,13 @@ class PagesTest < Minitest::Test
     refute_includes File.read(File.join(ROOT, "_sass/pages/_archives.scss")), "Lato"
   end
 
+  # 태그는 메뉴에 없으므로 주제 페이지 끝에서 전체 목록으로 간다
+  def test_categories_links_all_tags
+    link = page("/categories/").at(".category-more a")
+    assert_equal "/tags/", link["href"]
+    refute page("/").css("#nav-menu a").map { _1["href"] }.include?("/tags/")
+  end
+
   def test_categories_js_has_no_collapse
     refute_includes File.read(File.join(ROOT, "assets/js/dist/categories.min.js")), "category-trigger"
   end
