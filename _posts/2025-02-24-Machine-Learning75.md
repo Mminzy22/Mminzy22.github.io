@@ -4,6 +4,7 @@ author: mminzy22
 date: 2025-02-24 20:00:00 +0900
 categories: [AI, LangChain]
 tags: [Bootcamp, Python, Machine Learning, LangChain, Tools, Agents, AI, TIL]
+series: "LangChain 심화"
 description: "LangChain에서 Tools와 Agents를 활용하여 LLM을 더욱 강력하게 활용하는 방법을 소개합니다."
 pin: false
 math: false

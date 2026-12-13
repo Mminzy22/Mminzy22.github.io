@@ -25,6 +25,12 @@ script_includes:
   </nav>
 
   <h1 data-toc-skip>{{ page.title }}</h1>
+  {% if page.series_info %}
+    <p class="post-series">
+      <a href="{{ page.series_info.url | relative_url }}">{{ page.series_info.name }}</a>
+      <span>{{ page.series_info.total }}편 중 {{ page.series_info.index }}번째</span>
+    </p>
+  {% endif %}
   {% if page.description %}
     <p class="post-desc">{{ page.description }}</p>
   {% endif %}
@@ -100,6 +106,10 @@ script_includes:
   <div class="content">
     {{ content }}
   </div>
+
+  {% if page.series_info %}
+    {% include post-series-nav.html series=page.series_info %}
+  {% endif %}
 
   <div class="post-tail-wrapper text-muted">
     <!-- tags -->

@@ -98,7 +98,7 @@ refactor: true
   {% if paginator.page == 1 %}
     <section class="series">
       <h2>시리즈</h2>
-      {% include series-list.html %}
+      {% include series-list.html limit=3 %}
     </section>
   {% endif %}
 </div>

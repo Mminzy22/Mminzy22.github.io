@@ -8,6 +8,7 @@ description: "LangGraph의 영속성(persistence) 구조 정리"
 pin: false
 mermaid: false
 math: false
+series: "LangGraph 공식 문서 정리"
 media_subpath: /assets/img/langgraph
 ---
 

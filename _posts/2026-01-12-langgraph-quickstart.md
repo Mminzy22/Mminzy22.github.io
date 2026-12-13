@@ -8,6 +8,7 @@ description: "LangGraph 공식 문서 Quickstart를 기반으로 Graph API와 Fu
 pin: false
 mermaid: false
 math: false
+series: "LangGraph 공식 문서 정리"
 ---
 
 

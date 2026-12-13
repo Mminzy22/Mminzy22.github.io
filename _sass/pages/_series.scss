@@ -46,6 +46,19 @@
   }
 }
 
+/* 시리즈 페이지: 분야별 묶음 */
+.series-group + .series-group {
+  margin-top: 32px;
+}
+
+/* 시리즈 하나의 글 목록(1편부터). 글 줄은 components/_post-row.scss를 쓴다 */
+.series-posts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--border);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .series-list a {
     transition: none;

@@ -8,6 +8,7 @@ description: "LangGraph의 스트리밍(Streaming) 시스템과 stream_mode별 �
 pin: false
 mermaid: false
 math: false
+series: "LangGraph 공식 문서 정리"
 media_subpath: /assets/img/langgraph
 ---
 

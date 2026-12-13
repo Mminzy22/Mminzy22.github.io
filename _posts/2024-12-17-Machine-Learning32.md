@@ -4,6 +4,7 @@ author: mminzy22
 date: 2024-12-17 10:00:00 +0900
 categories: [AI, Machine Learning]
 tags: [Bootcamp, Python, Machine Learning, TIL]
+series: "머신러닝·딥러닝 실습"
 description: "k-평균 알고리즘을 사용하여 과일 사진을 자동으로 군집화하는 방법을 학습합니다."
 pin: false
 ---

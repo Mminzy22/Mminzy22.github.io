@@ -76,6 +76,31 @@ article.post {
   color: var(--text-muted);
 }
 
+/* 제목 아래 시리즈 표시: "<시리즈> · N편 중 k번째" */
+.post-series {
+  margin: 8px 0 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+
+  a {
+    color: var(--accent);
+    font-weight: 500;
+    transition: color 150ms ease;
+
+    &:hover {
+      color: var(--text);
+    }
+
+    @include -focus-ring;
+  }
+
+  span::before {
+    content: '·';
+    margin: 0 6px;
+  }
+}
+
 article.post > .post-meta {
   display: flex;
   flex-wrap: wrap;
@@ -507,6 +532,8 @@ article.post > .post-meta {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .post-series a,
+  .post-series-nav a,
   .post-breadcrumb a,
   #toc-wrapper ul .toc-link,
   .post-navigation .btn,
@@ -518,4 +545,91 @@ article.post > .post-meta {
 /* 목차 이동 시 위쪽 메뉴 높이는 html의 scroll-padding-top이 맡는다 */
 .content :is(h2, h3, h4) {
   scroll-margin-top: 0;
+}
+
+/* --- 글 끝 시리즈 안내 --- */
+.post-series-nav {
+  margin: 40px 0 0;
+  padding: 16px;
+  background: var(--accent-tint);
+  border-radius: 12px;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+
+  a {
+    color: var(--text);
+    transition: color 150ms ease;
+
+    &:hover {
+      color: var(--accent);
+    }
+
+    @include -focus-ring;
+  }
+
+  &__title {
+    margin: 0 0 8px;
+
+    a {
+      font-weight: 700;
+    }
+
+    span {
+      margin-left: 8px;
+      color: var(--text-muted);
+      font-size: 0.8125rem;
+    }
+  }
+
+  &__list {
+    summary {
+      cursor: pointer;
+      color: var(--text-muted);
+      font-size: 0.8125rem;
+
+      @include -focus-ring;
+    }
+
+    ol {
+      margin: 8px 0 0;
+      padding-left: 24px;
+    }
+
+    li {
+      padding: 2px 0;
+    }
+
+    [aria-current] {
+      color: var(--accent);
+      font-weight: 700;
+    }
+  }
+
+  &__pager {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 8px;
+    margin-top: 12px;
+
+    a {
+      display: block;
+      padding: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-weight: 500;
+    }
+
+    span {
+      display: block;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      font-weight: 400;
+    }
+  }
+
+  &__next {
+    grid-column: -2;
+    text-align: right;
+  }
 }

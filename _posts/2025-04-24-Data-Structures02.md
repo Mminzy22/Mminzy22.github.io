@@ -4,6 +4,8 @@ author: mminzy22
 date: 2025-04-24 21:00:00 +0900
 categories: [CS, 자료구조]
 tags: [TIL, 자료구조, 연결 리스트]
+series: "자료구조 기초"
+series_order: 2
 description: "자료구조의 가장 기초인 연결 리스트(Linked List)에 대해 구조, 시간복잡도 등을 정리한 글입니다."
 pin: false
 mermaid: false

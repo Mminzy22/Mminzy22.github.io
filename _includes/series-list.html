@@ -1,17 +1,33 @@
 {%- comment -%}
-  시리즈 목록. 글 수와 마지막 글의 연도는 빌드할 때 카테고리에서 센다.
-  site.categories에 없는 카테고리는 건너뛴다.
+  시리즈 목록. 데이터는 _plugins/series.rb가 글의 front matter `series`로 만든다.
+  사용: {% include series-list.html limit=3 %}  최근 시리즈 몇 개(홈)
+        {% include series-list.html grouped=true %}  분야별 전체(시리즈 페이지)
 {%- endcomment -%}
-<ul class="series-list">
-  {% for item in site.data.home.series %}
-    {% if site.categories[item.category] %}
-      {% assign sl_posts = site.categories[item.category] %}
-      {% assign sl_newest = sl_posts | first %}
-      {% capture sl_url %}/categories/{{ item.category | slugify | url_encode }}/{% endcapture %}
-      <li>
-        <a href="{{ sl_url | relative_url }}">{{ item.title }}</a>
-        <span>{{ sl_posts.size }}편 · {{ sl_newest.date | date: '%Y' }}</span>
-      </li>
-    {% endif %}
+{% assign sl_all = site.data.series_index | default: empty %}
+
+{% if include.grouped %}
+  {% assign sl_groups = sl_all | group_by: 'group' %}
+  {% for sl_group in sl_groups %}
+    <section class="series-group">
+      <h2>{{ sl_group.name }}</h2>
+      <ul class="series-list">
+        {% for item in sl_group.items %}
+          <li>
+            <a href="{{ item.url | relative_url }}">{{ item.name }}</a>
+            <span>{{ item.count }}편 · {{ item.latest | date: '%Y' }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
   {% endfor %}
-</ul>
+{% else %}
+  {% assign sl_limit = include.limit | default: sl_all.size %}
+  <ul class="series-list">
+    {% for item in sl_all limit: sl_limit %}
+      <li>
+        <a href="{{ item.url | relative_url }}">{{ item.name }}</a>
+        <span>{{ item.count }}편 · {{ item.latest | date: '%Y' }}</span>
+      </li>
+    {% endfor %}
+  </ul>
+{% endif %}

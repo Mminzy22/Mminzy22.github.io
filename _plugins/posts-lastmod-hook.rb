@@ -4,7 +4,7 @@
 # 카테고리·태그 정리처럼 front matter 메타 정보만 바꾼 커밋은 글이 수정된 게
 # 아니므로 건너뛴다. 그래야 일괄 정리 후에도 "Recently Updated"가 오염되지 않는다.
 
-META_ONLY_LINE = /\A[-+](categories|tags|mermaid|math|pin):/
+META_ONLY_LINE = /\A[-+](categories|tags|mermaid|math|pin|series|series_order):/
 
 def meta_only_commit?(sha, path)
   diff = `git show --format= -U0 --no-color #{sha} -- "#{path}"`

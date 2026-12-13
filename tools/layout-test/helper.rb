@@ -25,7 +25,7 @@ def posts
     fm = YAML.safe_load(m[1], permitted_classes: [Date, Time], aliases: true) || {}
     next if fm["hidden"] == true
 
-    fm.slice("title", "categories", "image", "date", "pin")
+    fm.slice("title", "categories", "image", "date", "pin", "series", "series_order")
   end
 end
 

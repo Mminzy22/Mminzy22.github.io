@@ -89,9 +89,9 @@ class HomeTest < Minitest::Test
     assert_equal 3, page("/").css(".series-list li").size
   end
 
-  # 카드·시리즈 include가 출력 전에 site.categories에 있는지 확인하는지 소스로 고정
+  # 카드 include가 출력 전에 site.categories에 있는지 확인하는지 소스로 고정
   def test_unknown_category_is_skipped
-    %w[_includes/home/topic-card.html _includes/series-list.html].each do |f|
+    %w[_includes/home/topic-card.html].each do |f|
       assert_match(/site\.categories\[/, File.read(File.join(ROOT, f)), f)
     end
   end
@@ -109,7 +109,9 @@ class HomeTest < Minitest::Test
 
   def test_series_page
     d = page("/series/")
-    assert_equal 3, d.css(".series-list li").size
+    names = posts.filter_map { _1["series"] }.uniq
+    assert_equal names.size, d.css(".series-list li").size
+    assert d.css(".series-group h2").size > 1
     assert_equal "시리즈", d.at('#nav-menu [aria-current="page"]').text.strip
   end
 end

@@ -4,6 +4,7 @@ author: mminzy22
 date: 2025-10-06 22:00:00 +0900
 categories: [Data, Druid]
 tags: [TIL, Apache Druid, Druid, architecture]
+series: "Apache Druid"
 description: "Apache Druid 아키텍처의 핵심 구성요소, 세그먼트 수명주기, 데이터 적재 및 쿼리 흐름을 정리한 글"
 pin: false
 mermaid: true

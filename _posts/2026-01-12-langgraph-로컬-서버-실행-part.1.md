@@ -8,6 +8,7 @@ description: "LangGraph 공식 문서의 Run a local server 가이드를 기반�
 pin: false
 mermaid: false
 math: false
+series: "LangGraph 공식 문서 정리"
 ---
 
 

@@ -8,6 +8,7 @@ description: "LangGraph 공식 문서 기반 에이전트를 설계하는 사고
 pin: false
 mermaid: true
 math: false
+series: "LangGraph 공식 문서 정리"
 ---
 
 

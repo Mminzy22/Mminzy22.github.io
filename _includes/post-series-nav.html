@@ -1,0 +1,43 @@
+{%- comment -%}
+  글 끝의 시리즈 안내: 전체 목록(접어 둠)과 시리즈 안의 이전 편 / 다음 편.
+  사용: {% include post-series-nav.html series=page.series_info %}
+{%- endcomment -%}
+{% assign sn = include.series %}
+<nav class="post-series-nav" aria-label="시리즈 {{ sn.name | escape }}">
+  <p class="post-series-nav__title">
+    <a href="{{ sn.url | relative_url }}">{{ sn.name }}</a>
+    <span>{{ sn.total }}편 중 {{ sn.index }}번째</span>
+  </p>
+
+  <details class="post-series-nav__list">
+    <summary>전체 목록 보기</summary>
+    <ol>
+      {% for item in sn.posts %}
+        <li>
+          {% if forloop.index == sn.index %}
+            <span aria-current="page">{{ item.title }}</span>
+          {% else %}
+            <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ol>
+  </details>
+
+  {% if sn.prev or sn.next %}
+  <div class="post-series-nav__pager">
+    {% if sn.prev %}
+      <a class="post-series-nav__prev" href="{{ sn.prev.url | relative_url }}">
+        <span>이전 편</span>
+        {{ sn.prev.title }}
+      </a>
+    {% endif %}
+    {% if sn.next %}
+      <a class="post-series-nav__next" href="{{ sn.next.url | relative_url }}">
+        <span>다음 편</span>
+        {{ sn.next.title }}
+      </a>
+    {% endif %}
+  </div>
+  {% endif %}
+</nav>

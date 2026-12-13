@@ -8,6 +8,7 @@ description: "Amazon Braket의 시뮬레이터, 실제 양자 장치, Hybrid Job
 pin: false
 mermaid: true
 math: false
+series: "AWS 서비스 종류와 사용 예시"
 ---
 
 

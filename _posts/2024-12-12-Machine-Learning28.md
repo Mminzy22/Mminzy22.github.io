@@ -4,6 +4,7 @@ author: mminzy22
 date: 2024-12-12 10:00:00 +0900
 categories: [AI, Machine Learning]
 tags: [Bootcamp, Python, Machine Learning, TIL]
+series: "머신러닝·딥러닝 실습"
 description: "로지스틱 회귀를 통해 와인 데이터를 분류한 후, 결정 트리를 활용하여 학습 성능을 비교하고 이를 시각화"
 pin: false
 ---

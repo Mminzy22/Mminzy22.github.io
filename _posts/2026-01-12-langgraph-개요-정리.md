@@ -8,6 +8,7 @@ description: "LangGraph 공식 문서의 Overview를 기반 LangGraph의 개념,
 pin: false
 mermaid: false
 math: false
+series: "LangGraph 공식 문서 정리"
 ---
 
 

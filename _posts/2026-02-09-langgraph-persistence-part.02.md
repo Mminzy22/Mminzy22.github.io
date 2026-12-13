@@ -8,6 +8,7 @@ description: "LangGraph의 Memory store(Store 인터페이스)를 통해 thread 
 pin: false
 mermaid: false
 math: true
+series: "LangGraph 공식 문서 정리"
 media_subpath: /assets/img/langgraph
 ---
 
